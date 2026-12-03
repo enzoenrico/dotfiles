@@ -42,7 +42,7 @@ local MASON_TOOLS = {
   "json-lsp",
   "prettier",
   "tailwindcss-language-server",
-  "typescript-language-server",
+  "vtsls",
 }
 
 local PACKAGE_SERVERS = {
@@ -51,7 +51,7 @@ local PACKAGE_SERVERS = {
   ["html-lsp"] = { "html" },
   ["json-lsp"] = { "jsonls" },
   ["tailwindcss-language-server"] = { "tailwindcss" },
-  ["typescript-language-server"] = { "ts_ls" },
+  ["vtsls"] = { "vtsls" },
 }
 
 local function enable_package_servers(package_name)
@@ -86,7 +86,10 @@ local function ensure_mason_tools()
 end
 
 function M.setup_lsp()
-  vim.lsp.config("ts_ls", {
+  -- vtsls replaces ts_ls. Running both attaches two TypeScript servers.
+  vim.lsp.enable("ts_ls", false)
+
+  vim.lsp.config("vtsls", {
     filetypes = TS_FTS,
     settings = {
       typescript = {
@@ -133,7 +136,7 @@ function M.setup_lsp()
     html = "vscode-html-language-server",
     jsonls = "vscode-json-language-server",
     tailwindcss = "tailwindcss-language-server",
-    ts_ls = "typescript-language-server",
+    vtsls = "vtsls",
   }
 
   for server, executable in pairs(executables) do
@@ -170,8 +173,14 @@ function M.setup_format()
   end
 
   local formatters = { "prettier" }
+  -- vtsls owns formatting for TypeScript. Other web files stay on Prettier.
+  local ts_format = { name = "vtsls", lsp_format = "prefer" }
   for _, ft in ipairs(WEB_FTS) do
-    conform.formatters_by_ft[ft] = formatters
+    if ft == "typescript" or ft == "typescriptreact" then
+      conform.formatters_by_ft[ft] = ts_format
+    else
+      conform.formatters_by_ft[ft] = formatters
+    end
   end
 end
 

@@ -32,6 +32,21 @@ local function full_buffer_range(bufnr)
 end
 
 ---@param client vim.lsp.Client
+---@param command_name string?
+---@return boolean
+local function server_can_exec(client, command_name)
+  if type(command_name) ~= "string" then
+    return false
+  end
+  local provider = client.server_capabilities.executeCommandProvider
+  local known = provider and provider.commands
+  if type(known) ~= "table" then
+    return false
+  end
+  return vim.tbl_contains(known, command_name)
+end
+
+---@param client vim.lsp.Client
 ---@param action table
 ---@param bufnr integer
 local function apply_action(client, action, bufnr)
@@ -40,13 +55,16 @@ local function apply_action(client, action, bufnr)
     return
   end
 
+  -- vtsls attaches client-only commands such as _typescript.didOrganizeImports.
   local command = action.command
   if type(command) == "table" then
-    client:exec_cmd(command, { bufnr = bufnr })
+    if server_can_exec(client, command.command) then
+      client:exec_cmd(command, { bufnr = bufnr })
+    end
     return
   end
 
-  if type(action.command) == "string" then
+  if type(action.command) == "string" and server_can_exec(client, action.command) then
     client:exec_cmd(action, { bufnr = bufnr })
   end
 end
@@ -111,10 +129,11 @@ end
 
 ---@param opts? table
 function M.format(opts)
-  opts = vim.tbl_extend("force", { lsp_fallback = true }, opts or {})
+  opts = opts or {}
   if not opts.range then
     M.apply_imports(opts.bufnr)
   end
+  -- lsp_fallback would overwrite a filetype lsp_format (vtsls on TypeScript).
   require("conform").format(opts)
 end
 

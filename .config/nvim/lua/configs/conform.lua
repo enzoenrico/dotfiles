@@ -12,4 +12,8 @@ end
 
 return {
   formatters_by_ft = ft,
+  -- Filetype entries can set lsp_format themselves. Fallback covers the rest.
+  default_format_opts = {
+    lsp_format = "fallback",
+  },
 }
