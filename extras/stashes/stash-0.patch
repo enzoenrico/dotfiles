@@ -1,0 +1,24 @@
+# stash@{0}: WIP on main: e65a1db fix: mitel mac themes
+# stash commit: c00bf4a597f3a14b1bc2638a999d590ea956e7f8
+# apply with: git apply extras/stashes/stash-0.patch
+diff --git a/.config/nvim/lua/cursor_parity.lua b/.config/nvim/lua/cursor_parity.lua
+index 75c450e..888e450 100644
+--- a/.config/nvim/lua/cursor_parity.lua
++++ b/.config/nvim/lua/cursor_parity.lua
+@@ -43,11 +43,13 @@ local function toggle_file_sidebar()
+   end
+ end
+ 
+--- Global map so the terminal keeps Option+Enter distinct from Enter.
++-- edit[15/10/26] - trying out ghostty, adding the ctrl+enter again
++--
++-- Global map so the terminal keeps Ooption+Enter distinct from Enter.
+ -- Kitty sends this chord as CSI 13;3 u (<M-CR>). <M-kEnter> is the other encoding.
+ -- The file picker, sidebar, and file browser override this on their own buffers.
+-map({ "n", "i" }, "<M-CR>", "<Nop>", { desc = "Option+Enter" })
+-map({ "n", "i" }, "<M-kEnter>", "<Nop>", { desc = "Option+Enter" })
++map({ "n", "i" }, "<C-CR>", "<Nop>", { desc = "Option+Enter" })
++map({ "n", "i" }, "<C-kEnter>", "<Nop>", { desc = "Option+Enter" })
+ 
+ map("n", "<C-n>", toggle_file_sidebar, { desc = "File sidebar" })
+ map("n", "<leader>E", toggle_file_sidebar, { desc = "File sidebar" })

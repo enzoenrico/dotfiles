@@ -1,0 +1,189 @@
+agent-ready-apis -> ~/.cursor/plugins/cache/cursor-public/2050/8993f9ee8e9fef3da6716ca1960520fa73cb877b/skills/agent-ready-apis
+ai-gateway -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/ai-gateway
+ai-research-explore -> ~/.cursor/skills/ai-research-explore
+ai-sdk -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/ai-sdk
+analyzing-experiment-session-replays -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/analyzing-experiment-session-replays  (broken on batcave)
+app-onboarding-questionnaire -> ~/.cursor/skills/claude-skill-app-onboarding-questionnaire
+assessing-heatmaps -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/assessing-heatmaps  (broken on batcave)
+auditing-endpoints -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/auditing-endpoints  (broken on batcave)
+auditing-experiments-flags -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/auditing-experiments-flags  (broken on batcave)
+auditing-warehouse-data-health -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/auditing-warehouse-data-health  (broken on batcave)
+auth -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/auth
+authoring-log-alerts -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/authoring-log-alerts  (broken on batcave)
+authoring-signals-scouts -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/authoring-signals-scouts  (broken on batcave)
+babysit -> ~/.cursor/skills-cursor/babysit  (broken on batcave)
+benchmark-agents -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-agents
+benchmark-e2e -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-e2e
+benchmark-sandbox -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-sandbox
+benchmark-testing -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/benchmark-testing
+bootstrap -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/bootstrap
+canvas -> ~/.cursor/skills-cursor/canvas
+chat-sdk -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/chat-sdk
+check-compiler-errors -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/check-compiler-errors
+cleaning-up-stale-feature-flags -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/cleaning-up-stale-feature-flags  (broken on batcave)
+code-simplifier -> ~/.cursor/skills/code-simplifier
+configuring-experiment-analytics -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/configuring-experiment-analytics  (broken on batcave)
+configuring-experiment-rollout -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/configuring-experiment-rollout  (broken on batcave)
+consuming-endpoints-from-client-code -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/consuming-endpoints-from-client-code  (broken on batcave)
+control-cli -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/control-cli  (broken on batcave)
+control-ui -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/control-ui  (broken on batcave)
+copying-flags-across-projects -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/copying-flags-across-projects  (broken on batcave)
+create-database-row -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/create-database-row
+create-hook -> ~/.cursor/skills-cursor/create-hook
+create-page -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/create-page
+create-rule -> ~/.cursor/skills-cursor/create-rule
+create-skill -> ~/.cursor/skills-cursor/create-skill
+create-subagent -> ~/.cursor/skills-cursor/create-subagent
+create-task -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/create-task
+creating-an-endpoint -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/creating-an-endpoint  (broken on batcave)
+creating-experiments -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/creating-experiments  (broken on batcave)
+creating-replay-vision-scanners -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/creating-replay-vision-scanners  (broken on batcave)
+customer-research -> ~/.cursor/skills/customer-research
+database-query -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/database-query
+debugging-local-replay -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/debugging-local-replay  (broken on batcave)
+debugging-signals-pipeline -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/debugging-signals-pipeline  (broken on batcave)
+deployments-cicd -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/deployments-cicd
+deslop -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/deslop
+diagnosing-endpoint-performance -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-endpoint-performance  (broken on batcave)
+diagnosing-experiment-results -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-experiment-results  (broken on batcave)
+diagnosing-failed-warehouse-syncs -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-failed-warehouse-syncs  (broken on batcave)
+diagnosing-missing-recordings -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-missing-recordings  (broken on batcave)
+diagnosing-sdk-health -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-sdk-health  (broken on batcave)
+diagnosing-stacktrace-symbolication -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/diagnosing-stacktrace-symbolication  (broken on batcave)
+downloading-batch-export-files -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/downloading-batch-export-files  (broken on batcave)
+emil-design-eng -> ~/.agents/skills/emil-design-eng
+env-vars -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/env-vars
+exploring-apm-traces -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-apm-traces  (broken on batcave)
+exploring-autocapture-events -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-autocapture-events  (broken on batcave)
+exploring-live-traffic -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-live-traffic  (broken on batcave)
+exploring-llm-clusters -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-llm-clusters  (broken on batcave)
+exploring-llm-costs -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-llm-costs  (broken on batcave)
+exploring-llm-evaluations -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-llm-evaluations  (broken on batcave)
+exploring-llm-traces -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-llm-traces  (broken on batcave)
+exploring-signals-scouts -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/exploring-signals-scouts  (broken on batcave)
+feature-usage-feed -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/feature-usage-feed  (broken on batcave)
+figma-code-connect -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-code-connect  (broken on batcave)
+figma-create-design-system-rules -> ~/.cursor/plugins/cache/cursor-public/657/9680714bad40503ef37a9f815fd1d2cd15150af4/skills/figma-create-design-system-rules
+figma-create-new-file -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-create-new-file  (broken on batcave)
+figma-generate-design -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-generate-design  (broken on batcave)
+figma-generate-diagram -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-generate-diagram  (broken on batcave)
+figma-generate-library -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-generate-library  (broken on batcave)
+figma-implement-design -> ~/.cursor/plugins/cache/cursor-public/657/9680714bad40503ef37a9f815fd1d2cd15150af4/skills/figma-implement-design
+figma-swiftui -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-swiftui  (broken on batcave)
+figma-use -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-use  (broken on batcave)
+figma-use-figjam -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-use-figjam  (broken on batcave)
+figma-use-slides -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/skills/figma-use-slides  (broken on batcave)
+find -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/find
+finding-deleted-feature-flags -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/finding-deleted-feature-flags  (broken on batcave)
+finding-experiments -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/finding-experiments  (broken on batcave)
+finding-replay-for-issue -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/finding-replay-for-issue  (broken on batcave)
+finding-sessions-to-watch -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/finding-sessions-to-watch  (broken on batcave)
+fix-ci -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/fix-ci
+fix-merge-conflicts -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/fix-merge-conflicts
+formatting-insight-axes -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/formatting-insight-axes  (broken on batcave)
+frontend-design -> ~/.cursor/skills/frontend-design
+generate-project-plan -> ~/.cursor/plugins/cache/cursor-public/figma/2efd0e37d10c35c4a7cf6d2b7381c9dc1a569bd4/workflow-skills/generate-project-plan  (broken on batcave)
+get-pr-comments -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/get-pr-comments
+grill-me -> ~/.cursor/skills/grill-me
+grill-with-docs -> ~/.cursor/skills/grill-with-docs
+grouping-noisy-errors -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/grouping-noisy-errors  (broken on batcave)
+humanizer -> ~/.cursor/skills/humanizer
+inbox-exploration -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/inbox-exploration  (broken on batcave)
+instrument-error-tracking -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-error-tracking  (broken on batcave)
+instrument-feature-flags -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-feature-flags  (broken on batcave)
+instrument-integration -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-integration  (broken on batcave)
+instrument-llm-analytics -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-llm-analytics  (broken on batcave)
+instrument-logs -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-logs  (broken on batcave)
+instrument-product-analytics -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/instrument-product-analytics  (broken on batcave)
+investigate-metric -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/investigate-metric  (broken on batcave)
+investigating-error-issue -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/investigating-error-issue  (broken on batcave)
+investigating-replay -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/investigating-replay  (broken on batcave)
+knowledge-capture -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/knowledge-capture
+knowledge-update -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/knowledge-update
+loop -> ~/.cursor/skills-cursor/loop
+loop-on-ci -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/loop-on-ci
+make-pr-easy-to-review -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/make-pr-easy-to-review  (broken on batcave)
+managing-endpoint-versions -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/managing-endpoint-versions  (broken on batcave)
+managing-experiment-lifecycle -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/managing-experiment-lifecycle  (broken on batcave)
+managing-path-cleaning-rules -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/managing-path-cleaning-rules  (broken on batcave)
+managing-subscriptions -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/managing-subscriptions  (broken on batcave)
+marketplace -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/marketplace
+meeting-intelligence -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/meeting-intelligence
+migrate-to-skills -> ~/.cursor/skills-cursor/migrate-to-skills
+neovim -> ~/.cursor/skills/neovim
+new-branch-and-pr -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/new-branch-and-pr
+next-best-practices -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/nextjs/upstream
+next-cache-components -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-cache-components
+next-forge -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-forge
+next-upgrade -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/next-upgrade
+nextjs -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/nextjs
+notion-cli -> ~/.agents/skills/notion-cli
+orchestrate -> ~/.cursor/plugins/cache/cursor-public/orchestrate/a5cda8b561bb6536e880481734199a568cb647f4/skills/orchestrate  (broken on batcave)
+planning-user-interviews -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/planning-user-interviews  (broken on batcave)
+plugin-audit -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/plugin-audit
+postman-knowledge -> ~/.cursor/plugins/cache/cursor-public/2050/8993f9ee8e9fef3da6716ca1960520fa73cb877b/skills/postman-knowledge
+postman-routing -> ~/.cursor/plugins/cache/cursor-public/2050/8993f9ee8e9fef3da6716ca1960520fa73cb877b/skills/postman-routing
+pr-review-canvas -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/pr-review-canvas
+querying-posthog-data -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/querying-posthog-data  (broken on batcave)
+react-best-practices -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/react-best-practices
+release -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/release
+render-debug -> ~/.cursor/plugins/cache/cursor-public/render/1d8fb10d0d901141211b79b0b1bdd0171a872d18/skills/render-debug
+render-deploy -> ~/.cursor/plugins/cache/cursor-public/render/1d8fb10d0d901141211b79b0b1bdd0171a872d18/skills/render-deploy
+render-migrate-from-heroku -> ~/.cursor/plugins/cache/cursor-public/render/1d8fb10d0d901141211b79b0b1bdd0171a872d18/skills/render-migrate-from-heroku
+render-monitor -> ~/.cursor/plugins/cache/cursor-public/render/1d8fb10d0d901141211b79b0b1bdd0171a872d18/skills/render-monitor
+render-workflows -> ~/.cursor/plugins/cache/cursor-public/render/1d8fb10d0d901141211b79b0b1bdd0171a872d18/skills/render-workflows
+research-documentation -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/research-documentation
+resume-tailoring -> ~/.cursor/skills/resume-tailoring-skill/skills/resume-tailoring
+review-and-ship -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/review-and-ship
+routing-middleware -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/routing-middleware
+run-smoke-tests -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/run-smoke-tests
+runtime-cache -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/runtime-cache
+sdk -> ~/.cursor/skills-cursor/sdk
+search -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/search
+setting-up-a-data-warehouse-source -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/setting-up-a-data-warehouse-source  (broken on batcave)
+shadcn -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/shadcn
+shell -> ~/.cursor/skills-cursor/shell
+signals -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals  (broken on batcave)
+signals-scout-ai-observability -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-ai-observability  (broken on batcave)
+signals-scout-anomaly-detection -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-anomaly-detection  (broken on batcave)
+signals-scout-csp-violations -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-csp-violations  (broken on batcave)
+signals-scout-error-tracking -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-error-tracking  (broken on batcave)
+signals-scout-general -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-general  (broken on batcave)
+signals-scout-logs -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-logs  (broken on batcave)
+signals-scout-observability-gaps -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-observability-gaps  (broken on batcave)
+signals-scout-revenue-analytics -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-revenue-analytics  (broken on batcave)
+signals-scout-surveys -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/signals-scout-surveys  (broken on batcave)
+skills-store -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/skills-store  (broken on batcave)
+spec-to-implementation -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/spec-to-implementation
+split-to-prs -> ~/.cursor/skills-cursor/split-to-prs
+statusline -> ~/.cursor/skills-cursor/statusline
+suggesting-data-imports -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/suggesting-data-imports  (broken on batcave)
+supabase -> ~/.cursor/plugins/cache/cursor-public/supabase/release_v0.1.4/skills/supabase  (broken on batcave)
+supabase-postgres-best-practices -> ~/.cursor/plugins/cache/cursor-public/supabase/release_v0.1.4/skills/supabase-postgres-best-practices  (broken on batcave)
+suppressing-noisy-errors -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/suppressing-noisy-errors  (broken on batcave)
+tasks-build -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/tasks-build
+tasks-explain-diff -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/tasks-explain-diff
+tasks-plan -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/tasks-plan
+tasks-setup -> ~/.cursor/plugins/cache/cursor-public/404/cf1324609edba6d617164f1dec138aeb43f26735/skills/tasks-setup
+thermo-nuclear-code-quality-review -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/thermo-nuclear-code-quality-review  (broken on batcave)
+triaging-error-issues -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/triaging-error-issues  (broken on batcave)
+triaging-visual-review-runs -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/triaging-visual-review-runs  (broken on batcave)
+tuning-incremental-sync-config -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/tuning-incremental-sync-config  (broken on batcave)
+turbopack -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/turbopack
+ui-ux-pro-max -> ~/.cursor/skills/ui-ux-pro-max
+update-cli-config -> ~/.cursor/skills-cursor/update-cli-config
+update-cursor-settings -> ~/.cursor/skills-cursor/update-cursor-settings
+vercel-agent -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-agent
+vercel-cli -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-cli
+vercel-functions -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-functions
+vercel-plugin-eval -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/.claude/skills/vercel-plugin-eval
+vercel-react-best-practices -> ~/.cursor/skills/react-best-practices
+vercel-sandbox -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-sandbox
+vercel-storage -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/vercel-storage
+verification -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/verification
+verify-this -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/verify-this  (broken on batcave)
+weekly-review -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/weekly-review
+what-did-i-get-done -> ~/.cursor/plugins/cache/cursor-public/677/7ec1de4230b1f5086daec529363cadb9108df55d/skills/what-did-i-get-done
+workflow -> ~/.cursor/plugins/cache/cursor-public/649/3d9d9cd0fe5d1bdaedb891135a5c45f19190b83f/skills/workflow
+workflow-from-chats -> ~/.cursor/plugins/cache/cursor-public/cursor-team-kit/a5cda8b561bb6536e880481734199a568cb647f4/skills/workflow-from-chats  (broken on batcave)
+working-with-skills -> ~/.cursor/plugins/cache/cursor-public/posthog/db4a86632293ca66eec9a6d278786ddb22c1787e/skills/working-with-skills  (broken on batcave)

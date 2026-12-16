@@ -1,0 +1,3 @@
+# Optional extra roots to scan for SKILL.md (one path per line).
+# Example project skill roots:
+# /Users/enzoenrico/my-repo/.cursor/skills

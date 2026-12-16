@@ -1,0 +1,136 @@
+# stash@{5}: WIP on main: 62c74e6 feat(tmux): improve session management and pane focus
+# stash commit: 57babd590df971f8237c84cbfa37b714dfd7b2bc
+# apply with: git apply extras/stashes/stash-5.patch
+diff --git a/.config/kanata/com.mitel.kanata.plist b/.config/kanata/com.mitel.kanata.plist
+index 0f8c280..e6763a8 100644
+--- a/.config/kanata/com.mitel.kanata.plist
++++ b/.config/kanata/com.mitel.kanata.plist
+@@ -9,10 +9,10 @@
+ 		<string>/opt/homebrew/opt/kanata/bin/kanata</string>
+ 		<string>--no-wait</string>
+ 		<string>--cfg</string>
+-		<string>/Users/mitel/.config/kanata/kanata.kbd</string>
++		<string>/Users/enzoenrico/.config/kanata/kanata.kbd</string>
+ 	</array>
+ 	<key>WorkingDirectory</key>
+-	<string>/Users/mitel/.config/kanata</string>
++	<string>/Users/enzoenrico/.config/kanata</string>
+ 	<key>RunAtLoad</key>
+ 	<true/>
+ 	<key>KeepAlive</key>
+diff --git a/.config/kanata/install-service.sh b/.config/kanata/install-service.sh
+index 2c731a6..8e14649 100755
+--- a/.config/kanata/install-service.sh
++++ b/.config/kanata/install-service.sh
+@@ -1,31 +1,69 @@
+ #!/bin/bash
+-# Install Kanata as a root LaunchDaemon (required on macOS for Karabiner VirtualHID).
++# Install Kanata as a root LaunchDaemon (starts at every boot, like Karabiner).
+ set -euo pipefail
+ 
+-PLIST_SRC="$HOME/.config/kanata/com.mitel.kanata.plist"
++KANATA_CFG="${KANATA_CFG:-$HOME/.config/kanata/kanata.kbd}"
+ PLIST_DST="/Library/LaunchDaemons/com.mitel.kanata.plist"
+ KANATA_BIN="/opt/homebrew/opt/kanata/bin/kanata"
++PLIST_TMP="$(mktemp)"
+ 
+-if [[ ! -f "$PLIST_SRC" ]]; then
+-  echo "Missing $PLIST_SRC"
++if [[ ! -x "$KANATA_BIN" ]]; then
++  echo "Install kanata first: brew install kanata"
+   exit 1
+ fi
+ 
+-echo "Stopping any running kanata (including debug/manual runs)..."
++if [[ ! -r "$KANATA_CFG" ]]; then
++  echo "Missing config: $KANATA_CFG"
++  exit 1
++fi
++
++cat >"$PLIST_TMP" <<EOF
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++	<key>Label</key>
++	<string>com.mitel.kanata</string>
++	<key>ProgramArguments</key>
++	<array>
++		<string>$KANATA_BIN</string>
++		<string>--no-wait</string>
++		<string>--cfg</string>
++		<string>$KANATA_CFG</string>
++	</array>
++	<key>WorkingDirectory</key>
++	<string>$(dirname "$KANATA_CFG")</string>
++	<key>RunAtLoad</key>
++	<true/>
++	<key>KeepAlive</key>
++	<true/>
++	<key>StandardErrorPath</key>
++	<string>/opt/homebrew/var/log/kanata.log</string>
++	<key>StandardOutPath</key>
++	<string>/opt/homebrew/var/log/kanata.log</string>
++</dict>
++</plist>
++EOF
++
++echo "Stopping other kanata runners (brew, manual, old agents)..."
+ sudo killall kanata 2>/dev/null || true
+ brew services stop kanata 2>/dev/null || true
+ launchctl bootout "gui/$(id -u)/homebrew.mxcl.kanata" 2>/dev/null || true
+ sleep 1
+ 
+-echo "Installing root LaunchDaemon..."
+-sudo cp "$PLIST_SRC" "$PLIST_DST"
++echo "Installing LaunchDaemon → $PLIST_DST"
++sudo cp "$PLIST_TMP" "$PLIST_DST"
+ sudo chown root:wheel "$PLIST_DST"
+ sudo chmod 644 "$PLIST_DST"
++rm -f "$PLIST_TMP"
++
++# Keep repo plist in sync for reference / dotfiles backup
++cp "$PLIST_DST" "$HOME/.config/kanata/com.mitel.kanata.plist" 2>/dev/null || true
+ 
+ echo "Validating config..."
+-sudo "$KANATA_BIN" --cfg "$HOME/.config/kanata/kanata.kbd" --check
++sudo "$KANATA_BIN" --cfg "$KANATA_CFG" --check
+ 
+-echo "Loading service..."
++echo "Loading service (starts now and on every boot)..."
+ sudo launchctl bootout system/com.mitel.kanata 2>/dev/null || true
+ sudo launchctl bootstrap system "$PLIST_DST"
+ sudo launchctl enable system/com.mitel.kanata
+@@ -34,14 +72,15 @@ sudo launchctl kickstart -k system/com.mitel.kanata
+ sleep 2
+ if pgrep -x kanata >/dev/null; then
+   echo "Kanata is running (pid $(pgrep -x kanata))."
+-  echo "Check logs: tail -f /opt/homebrew/var/log/kanata.log"
++  echo "Boot startup: enabled via LaunchDaemon (RunAtLoad + KeepAlive)."
++  echo "Logs: tail -f /opt/homebrew/var/log/kanata.log"
+ else
+   echo "Kanata failed to start. Log:"
+-  tail -20 /opt/homebrew/var/log/kanata.log 2>/dev/null || true
++  tail -30 /opt/homebrew/var/log/kanata.log 2>/dev/null || true
+   exit 1
+ fi
+ 
+ echo ""
+-echo "Also ensure System Settings → Privacy & Security → Input Monitoring"
+-echo "includes: $KANATA_BIN"
+-echo "Quit Karabiner-Elements while using Kanata on the built-in keyboard."
++echo "Disable Karabiner login item (conflicts with built-in keyboard):"
++echo "  System Settings → General → Login Items → Karabiner-Elements → Off"
++echo "Input Monitoring must include: $KANATA_BIN"
+diff --git a/.config/nvim/lua/plugins/init.lua b/.config/nvim/lua/plugins/init.lua
+index 5cfc3c2..b046984 100644
+--- a/.config/nvim/lua/plugins/init.lua
++++ b/.config/nvim/lua/plugins/init.lua
+@@ -117,6 +117,7 @@ return {
+     opts = function(_, opts)
+       opts.spec = opts.spec or {}
+       vim.list_extend(opts.spec, {
++        { "<leader>c", group = "Cursor agent", mode = "n" },
+         { "<leader>s", group = "Swift / Xcodebuild", mode = "n" },
+         { "<leader>t", group = "Splits / terminal", mode = "n" },
+         { "<leader>g", group = "Git", mode = "n" },

@@ -1,0 +1,815 @@
+# stash@{4}: WIP on main: 8215790 fix: fetch presence on startup
+# stash commit: 37b8dfd44640387b66cef1043b1f8ee476bba62a
+# apply with: git apply extras/stashes/stash-4.patch
+diff --git a/.config/kanata/chords.kbd b/.config/kanata/chords.kbd
+deleted file mode 100644
+index 5df60d9..0000000
+--- a/.config/kanata/chords.kbd
++++ /dev/null
+@@ -1,39 +0,0 @@
+-;; Home row mod chords — ported from Karabiner simultaneous rules.
+-;; Included only from kanata.kbd (built-in keyboard).
+-;; Note: Kanata treats (a s) and (s a) as one chord; order-independent.
+-
+-(defvar chord-timeout 100)
+-
+-(defchordsv2
+-  ;; Left hand — 2-key
+-  (a s) (multi rsft lctl) $chord-timeout all-released ()
+-  (a d) (multi rsft lalt) $chord-timeout all-released ()
+-  (a f) (multi rsft lmet) $chord-timeout all-released ()
+-  (s d) (multi lctl lalt) $chord-timeout all-released ()
+-  (s f) (multi lctl lmet) $chord-timeout all-released ()
+-  (d f) (multi lalt lmet) $chord-timeout all-released ()
+-
+-  ;; Left hand — 3-key
+-  (a s d) (multi rsft lctl lalt) $chord-timeout all-released ()
+-  (a d f) (multi rsft lalt lmet) $chord-timeout all-released ()
+-  (s d f) (multi lctl lalt lmet) $chord-timeout all-released ()
+-
+-  ;; Left hand — 4-key
+-  (a s d f) (multi rsft lctl lalt lmet) $chord-timeout all-released ()
+-
+-  ;; Right hand — 2-key
+-  (; l) (multi rsft rctl) $chord-timeout all-released ()
+-  (; k) (multi rsft ralt) $chord-timeout all-released ()
+-  (; j) (multi rsft rmet) $chord-timeout all-released ()
+-  (l k) (multi rctl ralt) $chord-timeout all-released ()
+-  (l j) (multi rctl rmet) $chord-timeout all-released ()
+-  (k j) (multi ralt rmet) $chord-timeout all-released ()
+-
+-  ;; Right hand — 3-key
+-  (; l k) (multi rsft ralt rctl) $chord-timeout all-released ()
+-  (; k j) (multi rsft rmet ralt) $chord-timeout all-released ()
+-  (l k j) (multi rctl rmet ralt) $chord-timeout all-released ()
+-
+-  ;; Right hand — 4-key
+-  (; l k j) (multi rsft rctl ralt rmet) $chord-timeout all-released ()
+-)
+diff --git a/.config/kanata/com.mitel.kanata.plist b/.config/kanata/com.mitel.kanata.plist
+index 0f8c280..e6763a8 100644
+--- a/.config/kanata/com.mitel.kanata.plist
++++ b/.config/kanata/com.mitel.kanata.plist
+@@ -9,10 +9,10 @@
+ 		<string>/opt/homebrew/opt/kanata/bin/kanata</string>
+ 		<string>--no-wait</string>
+ 		<string>--cfg</string>
+-		<string>/Users/mitel/.config/kanata/kanata.kbd</string>
++		<string>/Users/enzoenrico/.config/kanata/kanata.kbd</string>
+ 	</array>
+ 	<key>WorkingDirectory</key>
+-	<string>/Users/mitel/.config/kanata</string>
++	<string>/Users/enzoenrico/.config/kanata</string>
+ 	<key>RunAtLoad</key>
+ 	<true/>
+ 	<key>KeepAlive</key>
+diff --git a/.config/kanata/install-service.sh b/.config/kanata/install-service.sh
+index 2c731a6..8e14649 100755
+--- a/.config/kanata/install-service.sh
++++ b/.config/kanata/install-service.sh
+@@ -1,31 +1,69 @@
+ #!/bin/bash
+-# Install Kanata as a root LaunchDaemon (required on macOS for Karabiner VirtualHID).
++# Install Kanata as a root LaunchDaemon (starts at every boot, like Karabiner).
+ set -euo pipefail
+ 
+-PLIST_SRC="$HOME/.config/kanata/com.mitel.kanata.plist"
++KANATA_CFG="${KANATA_CFG:-$HOME/.config/kanata/kanata.kbd}"
+ PLIST_DST="/Library/LaunchDaemons/com.mitel.kanata.plist"
+ KANATA_BIN="/opt/homebrew/opt/kanata/bin/kanata"
++PLIST_TMP="$(mktemp)"
+ 
+-if [[ ! -f "$PLIST_SRC" ]]; then
+-  echo "Missing $PLIST_SRC"
++if [[ ! -x "$KANATA_BIN" ]]; then
++  echo "Install kanata first: brew install kanata"
+   exit 1
+ fi
+ 
+-echo "Stopping any running kanata (including debug/manual runs)..."
++if [[ ! -r "$KANATA_CFG" ]]; then
++  echo "Missing config: $KANATA_CFG"
++  exit 1
++fi
++
++cat >"$PLIST_TMP" <<EOF
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0">
++<dict>
++	<key>Label</key>
++	<string>com.mitel.kanata</string>
++	<key>ProgramArguments</key>
++	<array>
++		<string>$KANATA_BIN</string>
++		<string>--no-wait</string>
++		<string>--cfg</string>
++		<string>$KANATA_CFG</string>
++	</array>
++	<key>WorkingDirectory</key>
++	<string>$(dirname "$KANATA_CFG")</string>
++	<key>RunAtLoad</key>
++	<true/>
++	<key>KeepAlive</key>
++	<true/>
++	<key>StandardErrorPath</key>
++	<string>/opt/homebrew/var/log/kanata.log</string>
++	<key>StandardOutPath</key>
++	<string>/opt/homebrew/var/log/kanata.log</string>
++</dict>
++</plist>
++EOF
++
++echo "Stopping other kanata runners (brew, manual, old agents)..."
+ sudo killall kanata 2>/dev/null || true
+ brew services stop kanata 2>/dev/null || true
+ launchctl bootout "gui/$(id -u)/homebrew.mxcl.kanata" 2>/dev/null || true
+ sleep 1
+ 
+-echo "Installing root LaunchDaemon..."
+-sudo cp "$PLIST_SRC" "$PLIST_DST"
++echo "Installing LaunchDaemon → $PLIST_DST"
++sudo cp "$PLIST_TMP" "$PLIST_DST"
+ sudo chown root:wheel "$PLIST_DST"
+ sudo chmod 644 "$PLIST_DST"
++rm -f "$PLIST_TMP"
++
++# Keep repo plist in sync for reference / dotfiles backup
++cp "$PLIST_DST" "$HOME/.config/kanata/com.mitel.kanata.plist" 2>/dev/null || true
+ 
+ echo "Validating config..."
+-sudo "$KANATA_BIN" --cfg "$HOME/.config/kanata/kanata.kbd" --check
++sudo "$KANATA_BIN" --cfg "$KANATA_CFG" --check
+ 
+-echo "Loading service..."
++echo "Loading service (starts now and on every boot)..."
+ sudo launchctl bootout system/com.mitel.kanata 2>/dev/null || true
+ sudo launchctl bootstrap system "$PLIST_DST"
+ sudo launchctl enable system/com.mitel.kanata
+@@ -34,14 +72,15 @@ sudo launchctl kickstart -k system/com.mitel.kanata
+ sleep 2
+ if pgrep -x kanata >/dev/null; then
+   echo "Kanata is running (pid $(pgrep -x kanata))."
+-  echo "Check logs: tail -f /opt/homebrew/var/log/kanata.log"
++  echo "Boot startup: enabled via LaunchDaemon (RunAtLoad + KeepAlive)."
++  echo "Logs: tail -f /opt/homebrew/var/log/kanata.log"
+ else
+   echo "Kanata failed to start. Log:"
+-  tail -20 /opt/homebrew/var/log/kanata.log 2>/dev/null || true
++  tail -30 /opt/homebrew/var/log/kanata.log 2>/dev/null || true
+   exit 1
+ fi
+ 
+ echo ""
+-echo "Also ensure System Settings → Privacy & Security → Input Monitoring"
+-echo "includes: $KANATA_BIN"
+-echo "Quit Karabiner-Elements while using Kanata on the built-in keyboard."
++echo "Disable Karabiner login item (conflicts with built-in keyboard):"
++echo "  System Settings → General → Login Items → Karabiner-Elements → Off"
++echo "Input Monitoring must include: $KANATA_BIN"
+diff --git a/.config/kanata/kanata.full.kbd b/.config/kanata/kanata.full.kbd
+deleted file mode 100644
+index 3d332e8..0000000
+--- a/.config/kanata/kanata.full.kbd
++++ /dev/null
+@@ -1,63 +0,0 @@
+-;; Kanata — MacBook built-in keyboard ONLY (see macos-dev-names-include).
+-;; Quit Karabiner-Elements before use to avoid conflicts.
+-
+-(defcfg
+-  process-unmapped-keys yes
+-  concurrent-tap-hold yes
+-  macos-dev-names-include (
+-    "Apple Internal Keyboard / Trackpad"
+-  )
+-)
+-
+-(defvar
+-  tap-time 200   ;; tap / repress (ms)
+-  hold-time 100  ;; Karabiner to_if_held_down_threshold
+-)
+-
+-(include "chords.kbd")
+-
+-;; Arrow layer while left shift is held (replaces fork + lsft triggers)
+-(deflayermap (nav)
+-  h left
+-  j down
+-  k up
+-  l right
+-)
+-
+-(defsrc
+-  esc  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+-  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+-  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+-  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+-  lctl lmet lalt           spc            ralt rmet rctl
+-  f18
+-)
+-
+-(defalias
+-  caps-esc esc
+-  esc-caps caps
+-
+-  ;; Home row mods (Karabiner to_if_held_down)
+-  a-hr (tap-hold $tap-time $hold-time a rsft)
+-  s-hr (tap-hold $tap-time $hold-time s lctl)
+-  d-hr (tap-hold $tap-time $hold-time d lalt)
+-  f-hr (tap-hold $tap-time $hold-time f lmet)
+-  j-hr (tap-hold $tap-time $hold-time j rmet)
+-  k-hr (tap-hold $tap-time $hold-time k ralt)
+-  l-hr (tap-hold $tap-time $hold-time l rctl)
+-  sc-hr (tap-hold $tap-time $hold-time ; rsft)
+-
+-  ;; Hold lsft → shift + temporary nav layer (hjkl arrows)
+-  lsft-key (multi lsft (layer-while-held nav))
+-
+-  rmet-rctl rctl
+-)
+-
+-(deflayer base
+-  @esc-caps 1    2    3    4    5    6    7    8    9    0    -    =    bspc
+-  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+-  @caps-esc @a-hr @s-hr @d-hr @f-hr g h @j-hr @k-hr @l-hr @sc-hr ' ret
+-  @lsft-key z    x    c    v    b    n    m    ,    .    /    rsft
+-  lctl lmet lalt           spc            ralt @rmet-rctl rctl
+-  f18
+-)
+diff --git a/.config/kanata/kanata.kbd b/.config/kanata/kanata.kbd
+index 7f63645..86c1afb 100644
+--- a/.config/kanata/kanata.kbd
++++ b/.config/kanata/kanata.kbd
+@@ -14,8 +14,8 @@
+ )
+ 
+ (defvar
+-  tap-time 100
+-  hold-time 150
++  tap-time 150
++  hold-time 200
+ 
+   left-hand-keys (
+     q w e r t
+diff --git a/.config/kitty/kitty.conf b/.config/kitty/kitty.conf
+index 6e500fa..d3801e4 100644
+--- a/.config/kitty/kitty.conf
++++ b/.config/kitty/kitty.conf
+@@ -6,8 +6,8 @@
+ #: individual font faces and even specify special fonts for particular
+ #: characters.
+ 
+-font_family      GeistMono Nerd Font Mono
+-bold_font        auto
++# font_family      monospace
++# bold_font        auto
+ # italic_font      auto
+ # bold_italic_font auto
+ 
+@@ -1267,7 +1267,7 @@ window_padding_width 18
+ 
+ #: The foreground and background colors.
+ 
+-background_opacity 0.9
++#background_opacity 0.7
+ 
+ #: The opacity of the background. A number between zero and one, where
+ #: one is opaque and zero is fully transparent. This will only work if
+@@ -1298,7 +1298,7 @@ background_opacity 0.9
+ #: will only work if dynamic_background_opacity was enabled in the
+ #: original config.
+ 
+-background_blur 1
++# background_blur 0
+ 
+ #: Set to a positive value to enable background blur (blurring of the
+ #: visuals behind a transparent window) on platforms that support it.
+diff --git a/.config/nvim/init.lua b/.config/nvim/init.lua
+index 7a8e3c0..3ca5e14 100644
+--- a/.config/nvim/init.lua
++++ b/.config/nvim/init.lua
+@@ -25,57 +25,6 @@ require("lazy").setup({
+   { import = "plugins" },
+ }, lazy_config)
+ 
+-require('gitsigns').setup {
+-  signs = {
+-    add          = { text = '┃' },
+-    change       = { text = '┃' },
+-    delete       = { text = '_' },
+-    topdelete    = { text = '‾' },
+-    changedelete = { text = '~' },
+-    untracked    = { text = '┆' },
+-  },
+-  signs_staged = {
+-    add          = { text = '┃' },
+-    change       = { text = '┃' },
+-    delete       = { text = '_' },
+-    topdelete    = { text = '‾' },
+-    changedelete = { text = '~' },
+-    untracked    = { text = '┆' },
+-  },
+-  signs_staged_enable = true,
+-  signcolumn = true,  -- Toggle with `:Gitsigns toggle_signs`
+-  numhl      = false, -- Toggle with `:Gitsigns toggle_numhl`
+-  linehl     = false, -- Toggle with `:Gitsigns toggle_linehl`
+-  word_diff  = false, -- Toggle with `:Gitsigns toggle_word_diff`
+-  watch_gitdir = {
+-    follow_files = true
+-  },
+-  auto_attach = true,
+-  attach_to_untracked = false,
+-  current_line_blame = false, -- Toggle with `:Gitsigns toggle_current_line_blame`
+-  current_line_blame_opts = {
+-    virt_text = true,
+-    virt_text_pos = 'eol', -- 'eol' | 'overlay' | 'right_align'
+-    delay = 1000,
+-    ignore_whitespace = false,
+-    virt_text_priority = 100,
+-    use_focus = true,
+-  },
+-  current_line_blame_formatter = '<author>, <author_time:%R> - <summary>',
+-  blame_formatter = nil, -- Use default
+-  sign_priority = 6,
+-  update_debounce = 100,
+-  status_formatter = nil, -- Use default
+-  max_file_length = 40000, -- Disable if file is longer than this (in lines)
+-  preview_config = {
+-    -- Options passed to nvim_open_win
+-    style = 'minimal',
+-    relative = 'cursor',
+-    row = 0,
+-    col = 1
+-  },
+-}
+-
+ local function detect_system_theme()
+   if vim.fn.has "macunix" ~= 1 then
+     return "vesper", "dark"
+diff --git a/.config/nvim/lazy-lock.json b/.config/nvim/lazy-lock.json
+index 0792bba..362a9ba 100644
+--- a/.config/nvim/lazy-lock.json
++++ b/.config/nvim/lazy-lock.json
+@@ -8,7 +8,6 @@
+   "cmp-nvim-lua": { "branch": "main", "commit": "e3a22cb071eb9d6508a156306b102c45cd2d573d" },
+   "cmp_luasnip": { "branch": "master", "commit": "98d9cb5c2c38532bd9bdb481067b20fea8f32e90" },
+   "conform.nvim": { "branch": "master", "commit": "619363c30309d29ffa631e67c8183f2a72caa373" },
+-  "cursor.nvim": { "branch": "cursor/avante-ui-overhaul-9164", "commit": "dfdfd36dc781157b2146fc750176e5a77a928fcc" },
+   "diffview.nvim": { "branch": "main", "commit": "4516612fe98ff56ae0415a259ff6361a89419b0a" },
+   "flash.nvim": { "branch": "main", "commit": "fcea7ff883235d9024dc41e638f164a450c14ca2" },
+   "friendly-snippets": { "branch": "main", "commit": "6cd7280adead7f586db6fccbd15d2cac7e2188b9" },
+@@ -30,7 +29,7 @@
+   "nvim-nio": { "branch": "master", "commit": "21f5324bfac14e22ba26553caf69ec76ae8a7662" },
+   "nvim-surround": { "branch": "main", "commit": "2e93e154de9ff326def6480a4358bfc149d5da2c" },
+   "nvim-tree.lua": { "branch": "master", "commit": "07f541fcaa4a5ae019598240362449ab7e9812b3" },
+-  "nvim-treesitter": { "branch": "main", "commit": "4916d6592ede8c07973490d9322f187e07dfefac" },
++  "nvim-treesitter": { "branch": "master", "commit": "cf12346a3414fa1b06af75c79faebe7f76df080a" },
+   "nvim-web-devicons": { "branch": "master", "commit": "0d7d35fa946837b8738b17c18d1faa1ac351e7f9" },
+   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+   "render-markdown.nvim": { "branch": "main", "commit": "5adf0895310c1904e5abfaad40a2baad7fe44a07" },
+@@ -38,7 +37,6 @@
+   "snacks.nvim": { "branch": "main", "commit": "882c996cf28183f4d63640de0b4c02ec886d01f2" },
+   "stay-centered.nvim": { "branch": "main", "commit": "e1a63ccaf2584e97c0ef8e64f9654c9a80d983f6" },
+   "telescope.nvim": { "branch": "master", "commit": "7d324792b7943e4aa16ad007212e6acc6f9fe335" },
+-  "toggleterm.nvim": { "branch": "main", "commit": "50ea089fc548917cc3cc16b46a8211833b9e3c7c" },
+   "ui": { "branch": "v3.0", "commit": "3e67e9d5325fd47fdbc90ca00a147db2f3525754" },
+   "undotree": { "branch": "master", "commit": "6fa6b57cda8459e1e4b2ca34df702f55242f4e4d" },
+   "volt": { "branch": "main", "commit": "620de1321f275ec9d80028c68d1b88b409c0c8b1" },
+diff --git a/.config/nvim/lua/configs/toggleterm.lua b/.config/nvim/lua/configs/toggleterm.lua
+deleted file mode 100644
+index ea93709..0000000
+--- a/.config/nvim/lua/configs/toggleterm.lua
++++ /dev/null
+@@ -1,50 +0,0 @@
+-local M = {}
+-
+---- Terminal #1: primary float (leader tt). Toggle hides the window; the shell keeps running.
+-M.float_id = 1
+-
+-M.opts = {
+-  size = function(term)
+-    if term.direction == "horizontal" then
+-      return math.max(12, math.floor(vim.o.lines * 0.3))
+-    elseif term.direction == "vertical" then
+-      return math.floor(vim.o.columns * 0.4)
+-    elseif term.direction == "float" then
+-      return math.floor(vim.o.lines * 0.45)
+-    end
+-    return 20
+-  end,
+-  direction = "float",
+-  persist_mode = true,
+-  persist_size = true,
+-  close_on_exit = false,
+-  start_in_insert = true,
+-  insert_mappings = true,
+-  terminal_mappings = true,
+-  shade_terminals = false,
+-  float_opts = {
+-    border = "rounded",
+-  },
+-}
+-
+-function M.setup()
+-  if not vim.o.hidden then
+-    vim.o.hidden = true
+-  end
+-  require("toggleterm").setup(M.opts)
+-end
+-
+----@param direction "horizontal"|"vertical"|"float"
+----@param id? integer
+-function M.toggle(direction, id)
+-  direction = direction or "float"
+-  id = id
+-    or (direction == "float" and M.float_id or direction == "vertical" and 2 or 3)
+-  require("toggleterm").toggle(id, nil, nil, direction)
+-end
+-
+-function M.toggle_float()
+-  M.toggle("float", M.float_id)
+-end
+-
+-return M
+diff --git a/.config/nvim/lua/configs/treesitter_ignore.lua b/.config/nvim/lua/configs/treesitter_ignore.lua
+deleted file mode 100644
+index e02a5bb..0000000
+--- a/.config/nvim/lua/configs/treesitter_ignore.lua
++++ /dev/null
+@@ -1,70 +0,0 @@
+---- Disable treesitter for noisy or irrelevant buffers (NvChad starts TS on all filetypes).
+-local M = {}
+-
+-local ignored_basenames = {
+-  ["package.json"] = true,
+-}
+-
+---- Submodule worktrees use a `.git` file; the main repo uses a `.git` directory.
+----@param path string
+----@return boolean
+-local function in_git_submodule(path)
+-  if path == "" then
+-    return false
+-  end
+-
+-  local dir = vim.fs.dirname(path)
+-  while dir and dir ~= "/" do
+-    local git = vim.fs.joinpath(dir, ".git")
+-    local stat = vim.uv.fs_lstat(git)
+-    if stat then
+-      return stat.type == "file"
+-    end
+-    local parent = vim.fs.dirname(dir)
+-    if parent == dir then
+-      break
+-    end
+-    dir = parent
+-  end
+-
+-  return false
+-end
+-
+----@param buf? integer
+----@return boolean
+-function M.should_ignore(buf)
+-  buf = buf or 0
+-  local path = vim.api.nvim_buf_get_name(buf)
+-  if path == "" then
+-    return false
+-  end
+-
+-  if ignored_basenames[vim.fs.basename(path)] then
+-    return true
+-  end
+-
+-  return in_git_submodule(path)
+-end
+-
+-function M.setup()
+-  local group = vim.api.nvim_create_augroup("treesitter_ignore", { clear = true })
+-
+-  local function maybe_stop(args)
+-    if not M.should_ignore(args.buf) then
+-      return
+-    end
+-    -- Run after NvChad's FileType autocmd calls vim.treesitter.start().
+-    vim.schedule(function()
+-      if vim.api.nvim_buf_is_valid(args.buf) then
+-        pcall(vim.treesitter.stop, args.buf)
+-      end
+-    end)
+-  end
+-
+-  vim.api.nvim_create_autocmd({ "FileType", "BufReadPost" }, {
+-    group = group,
+-    callback = maybe_stop,
+-  })
+-end
+-
+-return M
+diff --git a/.config/nvim/lua/configs/xcodebuild.lua b/.config/nvim/lua/configs/xcodebuild.lua
+index 6677888..cdd957d 100644
+--- a/.config/nvim/lua/configs/xcodebuild.lua
++++ b/.config/nvim/lua/configs/xcodebuild.lua
+@@ -1,4 +1,4 @@
+---- Xcodebuild.nvim + nvim-dap-ui: app logs in a bottom console panel only (no DAP sidebars).
++--- Xcodebuild.nvim + nvim-dap-ui: live app logs in the DAP Console (debug only).
+ local M = {}
+ 
+ --- Set by build_and_debug before launch; cleared after auto-focusing console.
+@@ -43,10 +43,19 @@ function M.setup_dap_ui()
+   local dap = require("dap")
+ 
+   require("dapui").setup({
+-    controls = { enabled = false },
+     layouts = {
+       {
+-        elements = { "console" },
++        elements = {
++          { id = "scopes", size = 0.25 },
++          { id = "breakpoints", size = 0.25 },
++          { id = "stacks", size = 0.25 },
++          { id = "watches", size = 0.25 },
++        },
++        size = 40,
++        position = "left",
++      },
++      {
++        elements = { "repl", "console" },
+         size = 0.28,
+         position = "bottom",
+       },
+@@ -116,11 +125,7 @@ function M.setup_autocmds()
+ end
+ 
+ function M.setup_xcodebuild()
+-  require("xcodebuild").setup({
+-    logs = {
+-      auto_close_on_app_launch = true,
+-    },
+-  })
++  require("xcodebuild").setup()
+   require("xcodebuild.integrations.dap").setup()
+ end
+ 
+diff --git a/.config/nvim/lua/cursor_parity.lua b/.config/nvim/lua/cursor_parity.lua
+index ec70888..94ea017 100644
+--- a/.config/nvim/lua/cursor_parity.lua
++++ b/.config/nvim/lua/cursor_parity.lua
+@@ -22,7 +22,15 @@ map("n", "<C-S-Right>", "<C-w>L", { desc = "Move window far right", silent = tru
+ -- Swap window with next
+ map("n", "<C-S-x>", "<C-w>x", { desc = "Swap window with next", silent = true })
+ 
+--- Floating terminal: <C-`>, <M-J>, <leader>tt (toggleterm.nvim; press again to hide, shell stays alive)
++-- Bottom panel: Ctrl+` → horizontal bottom terminal (NvChad)
++map({ "n", "t" }, "<C-`>", function()
++  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
++end, { desc = "Toggle bottom terminal (Cursor panel)" })
++
++-- Alternate: Shift+Alt+j → same toggle (Alt = Meta)
++map({ "n", "t" }, "<M-J>", function()
++  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
++end, { desc = "Toggle bottom terminal (Shift+Alt+j parity)" })
+ 
+ -- Sidebar: Alt+Cmd+s → NvimTreeToggle (+ NvChad fallbacks stay on <C-n> / <leader>e)
+ map("n", "<M-D-s>", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle sidebar (Cursor Alt+Cmd+s)" })
+diff --git a/.config/nvim/lua/mappings.lua b/.config/nvim/lua/mappings.lua
+index 0f4f1f8..6fd8b4e 100644
+--- a/.config/nvim/lua/mappings.lua
++++ b/.config/nvim/lua/mappings.lua
+@@ -76,6 +76,9 @@ else
+   pcall(vim.keymap.del, "n", "<leader>v")
+   map("n", "<leader>th", "<C-w>s", { desc = "Horizontal split" })
+   map("n", "<leader>tv", "<C-w>v", { desc = "Vertical split" })
++  map({ "n", "t" }, "<leader>tt", function()
++    require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
++  end, { desc = "Toggle bottom terminal" })
+ 
+   require "cursor_parity"
+ end
+diff --git a/.config/nvim/lua/options.lua b/.config/nvim/lua/options.lua
+index 925d0e4..8954b47 100644
+--- a/.config/nvim/lua/options.lua
++++ b/.config/nvim/lua/options.lua
+@@ -1,9 +1,5 @@
+ require "nvchad.options"
+ 
+-if vim.g.neovide then
+-  vim.o.guifont = "GeistMono Nerd Font:h16"
+-end
+-
+ if not vim.g.vscode and vim.fn.exists("+termkeyprotocol") == 1 then
+   vim.o.termkeyprotocol = "kitty"
+ end
+diff --git a/.config/nvim/lua/plugins/init.lua b/.config/nvim/lua/plugins/init.lua
+index 48ec854..b046984 100644
+--- a/.config/nvim/lua/plugins/init.lua
++++ b/.config/nvim/lua/plugins/init.lua
+@@ -53,20 +53,15 @@ return {
+   },
+   {
+     "nvim-treesitter/nvim-treesitter",
+-    lazy = false,
+-    opts = function(_, opts)
+-      opts = opts or {}
+-      opts.ensure_installed = opts.ensure_installed or {}
+-      vim.list_extend(opts.ensure_installed, {
++    opts = {
++      ensure_installed = {
+         "vim", "lua", "vimdoc",
+         "html", "css", "swift",
+-      })
+-      return opts
+-    end,
+-    config = function()
+-      require("nvim-treesitter").setup()
++      },
++    },
++    config = function(_, opts)
++      require("nvim-treesitter.configs").setup(opts)
+       require("configs.treesitter_nvim012").patch()
+-      require("configs.treesitter_ignore").setup()
+     end,
+   },
+   {
+@@ -122,13 +117,10 @@ return {
+     opts = function(_, opts)
+       opts.spec = opts.spec or {}
+       vim.list_extend(opts.spec, {
++        { "<leader>c", group = "Cursor agent", mode = "n" },
+         { "<leader>s", group = "Swift / Xcodebuild", mode = "n" },
+         { "<leader>t", group = "Splits / terminal", mode = "n" },
+-        { "<leader>tt", desc = "Floating terminal", mode = "n" },
+-        { "<leader>tb", desc = "Bottom terminal", mode = "n" },
+-        { "<leader>tV", desc = "Vertical terminal", mode = "n" },
+         { "<leader>g", group = "Git", mode = "n" },
+-        { "<leader>c", group = "Cursor agent", mode = "n" },
+       })
+       return opts
+     end,
+@@ -180,37 +172,6 @@ return {
+     },
+   },
+ 
+-  -- Cursor SDK agent chat (cursor-agent CLI)
+-  {
+-    "enzoenrico/cursor.nvim",
+-    branch = "cursor/avante-ui-overhaul-9164",
+-    cond = function()
+-      return not vim.g.vscode
+-    end,
+-    cmd = {
+-      "CursorChat",
+-      "CursorAsk",
+-      "CursorStop",
+-      "CursorStatus",
+-      "CursorVersion",
+-      "CursorToggle",
+-      "CursorFocus",
+-      "CursorNew",
+-      "CursorEdit",
+-      "CursorHistory",
+-      "CursorModel",
+-      "CursorZen",
+-      "CursorApply",
+-      "CursorApplyAll",
+-    },
+-    opts = {
+-      keymaps = true,
+-      ui = {
+-        layout = "right",
+-      },
+-    },
+-  },
+-
+   -- Smear cursor (~= Cursor Smear Cursor); standalone only
+   {
+     "sphamba/smear-cursor.nvim",
+diff --git a/.config/nvim/lua/plugins/markdown.lua b/.config/nvim/lua/plugins/markdown.lua
+index e08176f..3f8c0f9 100644
+--- a/.config/nvim/lua/plugins/markdown.lua
++++ b/.config/nvim/lua/plugins/markdown.lua
+@@ -2,7 +2,6 @@ return {
+   {
+     "nvim-treesitter/nvim-treesitter",
+     opts = function(_, opts)
+-      opts = opts or {}
+       opts.ensure_installed = opts.ensure_installed or {}
+ 
+       local parsers = {
+diff --git a/.config/nvim/lua/plugins/toggleterm.lua b/.config/nvim/lua/plugins/toggleterm.lua
+deleted file mode 100644
+index dfcfa52..0000000
+--- a/.config/nvim/lua/plugins/toggleterm.lua
++++ /dev/null
+@@ -1,36 +0,0 @@
+-local float = function()
+-  require("configs.toggleterm").toggle_float()
+-end
+-
+-local toggle = function(direction, id)
+-  return function()
+-    require("configs.toggleterm").toggle(direction, id)
+-  end
+-end
+-
+-return {
+-  {
+-    "akinsho/toggleterm.nvim",
+-    version = "*",
+-    cond = function()
+-      return not vim.g.vscode
+-    end,
+-    cmd = {
+-      "ToggleTerm",
+-      "ToggleTermToggleAll",
+-      "ToggleTermSendCurrentLine",
+-      "ToggleTermSendVisualSelection",
+-      "ToggleTermSendVisualLines",
+-    },
+-    keys = {
+-      { "<leader>tt", float, mode = { "n", "t" }, desc = "Toggle floating terminal" },
+-      { "<C-`>", float, mode = { "n", "t" }, desc = "Toggle floating terminal (Cursor panel)" },
+-      { "<M-J>", float, mode = { "n", "t" }, desc = "Toggle floating terminal (Shift+Alt+j parity)" },
+-      { "<leader>tb", toggle("horizontal", 2), mode = { "n", "t" }, desc = "Toggle bottom terminal" },
+-      { "<leader>tV", toggle("vertical", 3), mode = { "n", "t" }, desc = "Toggle vertical terminal" },
+-    },
+-    config = function()
+-      require("configs.toggleterm").setup()
+-    end,
+-  },
+-}
+diff --git a/.config/zsh/10-anifetch.zsh b/.config/zsh/10-anifetch.zsh
+index b878b5e..f92377c 100644
+--- a/.config/zsh/10-anifetch.zsh
++++ b/.config/zsh/10-anifetch.zsh
+@@ -1,13 +1,16 @@
+ # Splash on interactive shells only (needs a real terminal for playback)
+-# Inside tmux: once per pane (new window/tab), not per session id — tmux reuses $0, $1, …
+-# across server restarts, which left stale session-* markers blocking "main".
+ 
+-_anifetch_pane_marker() {
++_anifetch_tmux_session_key() {
+   [[ -n "${TMUX:-}" ]] || return 1
+-  local pane created
+-  pane=$(tmux display-message -p '#{pane_id}' 2>/dev/null) || return 1
+-  created=$(tmux display-message -p '#{session_created}' 2>/dev/null) || return 1
+-  print -r "${XDG_CACHE_HOME:-$HOME/.cache}/anifetch/s${created}-pane-${pane}"
++  local rest="${TMUX#*,}"
++  print -r "${rest#*,}"
++}
++
++_anifetch_session_marker() {
++  [[ -n "${TMUX:-}" ]] || return 1
++  local key
++  key=$(_anifetch_tmux_session_key) || return 1
++  print -r "${XDG_CACHE_HOME:-$HOME/.cache}/anifetch/session-${key}"
+ }
+ 
+ _zsh_run_anifetch() {
+@@ -17,7 +20,7 @@ _zsh_run_anifetch() {
+   command -v anifetch >/dev/null || return 0
+ 
+   local marker
+-  marker=$(_anifetch_pane_marker 2>/dev/null)
++  marker=$(_anifetch_session_marker 2>/dev/null)
+   if [[ -n "$marker" && -f "$marker" ]]; then
+     return 0
+   fi
+diff --git a/.config/zsh/20-tmux.zsh b/.config/zsh/20-tmux.zsh
+index fe1491e..76a2585 100644
+--- a/.config/zsh/20-tmux.zsh
++++ b/.config/zsh/20-tmux.zsh
+@@ -23,6 +23,7 @@ _zsh_autostarts_tmux() {
+ 
+ _zsh_tmux_attach_or_create() {
+   local session="$1" window="$2"
++  # -A is only valid for new-session (attach-or-create), not new-window.
+   if tmux has-session -t "$session" 2>/dev/null; then
+     tmux new-window -t "$session" -n "$window" -c "${PWD}"
+     exec tmux attach-session -t "$session"
+diff --git a/.zshrc b/.zshrc
+index a37b4ec..1f620a2 100644
+--- a/.zshrc
++++ b/.zshrc
+@@ -35,7 +35,6 @@ alias sail="./vendor/bin/sail"
+ alias ff='nvim $(fzf --preview="bat --color=always {}")'
+ alias venv="python3 -m venv .venv && source ./.venv/bin/activate"
+ alias lg="lazygit"
+-alias ndiff="nvim -c :DiffviewOpen ."
+ 
+ 
+ 
+diff --git a/sync.sh b/sync.sh
+index 37bf8ba..49aba81 100755
+--- a/sync.sh
++++ b/sync.sh
+@@ -7,7 +7,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+ RSYNC_EXCLUDES=(
+   --exclude '.git'
+   --exclude 'node_modules'
+-  --exclude '.cursor'
++  # --exclude '.cursor'
+   --exclude '.tmp.*'
+   --exclude 'raycast'
+   --exclude 'opencode'

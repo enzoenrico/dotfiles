@@ -1,0 +1,628 @@
+{
+	"files.autoSave": "afterDelay",
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"[css]": {
+		"editor.defaultFormatter": "vscode.css-language-features"
+	},
+	"terminal.integrated.env.windows": {},
+	"[typescript]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"liveServer.settings.donotShowInfoMsg": true,
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"[sql]": {},
+	"explorer.confirmDragAndDrop": false,
+	"vsicons.dontShowNewVersionMessage": true,
+	"terminal.integrated.env.linux": {},
+	"gitlens.graph.minimap.additionalTypes": [
+		"localBranches",
+		"stashes",
+		"remoteBranches",
+		"tags"
+	],
+	"[javascript]": {
+		"editor.defaultFormatter": "vscode.typescript-language-features"
+	},
+	"explorer.confirmDelete": false,
+	"workbench.sideBar.location": "right",
+	"svelte.enable-ts-plugin": true,
+	"editor.lineNumbers": "relative",
+	"editor.cursorSurroundingLines": 100,
+	"workbench.colorCustomizations": {},
+	"window.titleBarStyle": "custom",
+	"hediet.vscode-drawio.resizeImages": null,
+	"redhat.telemetry.enabled": false,
+	"editor.cursorSurroundingLinesStyle": "all",
+	"remote.autoForwardPortsSource": "hybrid",
+	"typescript.validate.enable": true,
+	"git.autofetch": true,
+	"vim.normalModeKeyBindingsNonRecursive": [
+		{
+			"before": [
+				"<S-q>"
+			],
+			"commands": [
+				{
+					"command": "editor.action.showDefinitionPreviewHover"
+				}
+			]
+		},
+		{
+			"before": [
+				"g",
+				"r"
+			],
+			"commands": [
+				{
+					"command": "editor.action.rename"
+				}
+			]
+		}
+	],
+	"workbench.startupEditor": "none",
+	"workbench.editor.editorActionsLocation": "hidden",
+	"terminal.integrated.profiles.windows": {
+		"PowerShell": {
+			"source": "PowerShell",
+			"icon": "terminal-powershell"
+		},
+		"Command Prompt": {
+			"path": [
+				"${env:windir}\\Sysnative\\cmd.exe",
+				"${env:windir}\\System32\\cmd.exe"
+			],
+			"args": [],
+			"icon": "terminal-cmd"
+		},
+		"Git Bash": {
+			"source": "Git Bash"
+		},
+		"Ubuntu (WSL)": {
+			"path": "C:\\WINDOWS\\System32\\wsl.exe",
+			"args": [
+				"-d",
+				"Ubuntu"
+			]
+		}
+	},
+	"workbench.editor.showTabs": "single",
+	"zenMode.fullScreen": false,
+	"zenMode.hideStatusBar": false,
+	"zenMode.showTabs": "none",
+	"git.openRepositoryInParentFolders": "never",
+	"workbench.editor.empty.hint": "hidden",
+	"markdown-preview-enhanced.enablePreviewZenMode": true,
+	"vscord.app.id": "codando da silva",
+	"vscord.status.idle.check": false,
+	"vscord.status.idle.enabled": false,
+	"vscord.status.problems.text": "- {problems_count}",
+	"vscord.status.details.text.debugging": "suffering in {file_extension}",
+	"vscord.status.details.text.editing": "trying to fix {problems} bugs ",
+	"vscord.status.details.text.idle": "gaming.",
+	"vscord.status.details.text.notInFile": "ultra-gaming!",
+	"vscord.status.details.text.viewing": "suffering with {problems} problems",
+	"vscord.status.state.text.debugging": "what is going on at {workspace}",
+	"vscord.status.state.text.editing": "cooking {file_name}{file_extension} : {current_line}:{current_column}",
+	"vscord.status.state.text.viewing": "figuring out {file_name}{file_extension}",
+	"vscord.status.image.large.debugging.text": "suffering with a {LANG} file",
+	"vscord.status.image.large.editing.text": "suffering with a {LANG} file",
+	"vscord.status.image.small.idle.text": "zZzzzzzz",
+	"vscord.status.details.text.noWorkSpaceText": "chillin",
+	"vscord.behaviour.suppressNotifications": true,
+	"go.lintTool": "golint",
+	"workbench.tree.renderIndentGuides": "none",
+	"workbench.editorAssociations": {
+		"{git,gitlens}:/**/*.{md,csv,svg}": "default",
+		"git-rebase-todo": "gitlens.rebase"
+	},
+	"markdown-preview-enhanced.previewTheme": "github-dark.css",
+	"markdown-preview-enhanced.codeBlockTheme": "github-dark.css",
+	"editor.gotoLocation.alternativeReferenceCommand": "editor.action.goToImplementation",
+	"editor.linkedEditing": true,
+	"files.associations": {
+		"*.html": "html"
+	},
+	"[python]": {
+		"diffEditor.ignoreTrimWhitespace": false,
+		"gitlens.codeLens.symbolScopes": [
+			"!Module"
+		],
+		"editor.tabCompletion": "on",
+		"editor.defaultFormatter": "mikoz.black-py"
+	},
+	"terminal.integrated.defaultProfile.linux": "zsh",
+	"cSpell.enabled": false,
+	"github.copilot.chat.localeOverride": "en",
+	"editor.fontFamily": "GeistMono Nerd Font, JetBrains Mono, 'Arial', monospace",
+	"godotTools.lsp.serverPort": 6005,
+	"godotTools.editorPath.godot3": "\"D:\\Steam\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe\"",
+	"godotTools.editorPath.godot4": "D:\\Steam\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe",
+	"console-ninja.showWhatsNew": false,
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"python.analysis.autoFormatStrings": true,
+	"github.copilot.editor.enableAutoCompletions": true,
+	"terminal.integrated.enableMultiLinePasteWarning": "never",
+	"terminal.integrated.enablePersistentSessions": true,
+	"terminal.integrated.persistentSessionReviveProcess": "onExit",
+	"github.copilot.chat.welcomeMessage": "never",
+	"editor.fastScrollSensitivity": 10,
+	"markdown.extension.tableFormatter.normalizeIndentation": true,
+	"gitlens.launchpad.indicator.enabled": false,
+	"editor.insertSpaces": false,
+	"editor.guides.highlightActiveIndentation": false,
+	"prettier.endOfLine": "auto",
+	"editor.tabCompletion": "on",
+	"window.autoDetectColorScheme": true,
+	"github.copilot.chat.scopeSelection": true,
+	"editor.minimap.renderCharacters": false,
+	"editor.experimentalInlineEdit.fontFamily": "Consolas",
+	"gitlens.showWelcomeOnInstall": false,
+	"go.showWelcome": false,
+	"workbench.tips.enabled": false,
+	"AREPL.showFooter": false,
+	"continue.enableQuickActions": true,
+	"openInGitHub.providerType": "github",
+	"github.experimental.multipleAccounts": true,
+	"workbench.editor.pinnedTabSizing": "shrink",
+	"jupyter.askForKernelRestart": false,
+	"notebook.cellToolbarLocation": {
+		"default": "hidden"
+	},
+	"notebook.cellFocusIndicator": "border",
+	"notebook.cellToolbarVisibility": "hover",
+	"notebook.consolidatedOutputButton": false,
+	"notebook.insertFinalNewline": true,
+	"notebook.globalToolbarShowLabel": "dynamic",
+	"markdown-preview-enhanced.revealjsTheme": "moon.css",
+	"gitlens.views.commitDetails.files.layout": "list",
+	"inlineChat.finishOnType": true,
+	"editor.fontLigatures": true,
+	"gitlens.ai.experimental.model": "anthropic:claude-3-5-sonnet-20240620",
+	"gitlens.codeLens.enabled": false,
+	"terminal.integrated.rescaleOverlappingGlyphs": false,
+	"github.copilot.chat.inlineChatHint.enabled": true,
+	"editor.inlineSuggest.edits.experimental.enabled": false,
+	"editor.inlineSuggest.syntaxHighlightingEnabled": true,
+	"editor.inlineSuggest.enabled": false,
+	"workbench.commandPalette.experimental.askChatLocation": "quickChat",
+	"zenMode.centerLayout": false,
+	"workbench.editor.centeredLayoutAutoResize": false,
+	"dart.flutterSdkPath": "/Users/enzoenrico/code/flutter",
+	"jdk.jdkhome": "$JAVA_HOME",
+	"diffEditor.experimental.useTrueInlineView": true,
+	"breadcrumbs.filePath": "last",
+	"discord.detailsIdling": "pooping or testing ",
+	"discord.idleTimeout": 120,
+	"discord.largeImage": "{lang}",
+	"discord.largeImageIdling": "slacking off",
+	"discord.lowerDetailsIdling": "slacking off",
+	"discord.lowerDetailsNoWorkspaceFound": "wth is he on",
+	"discord.detailsDebugging": "wtf is going on in {file_name}???",
+	"discord.detailsEditing": "fucking up {git_branch}",
+	"discord.lowerDetailsDebugging": "written {total_lines} lines",
+	"discord.lowerDetailsEditing": "{total_lines} lines?????",
+	"editor.snippetSuggestions": "bottom",
+	"files.watcherExclude": {
+		"**/.git/objects/**": true,
+		"**/.git/subtree-cache/**": true,
+		"**/.hg/store/**": true,
+		"**/node_modules/*/**": true
+	},
+	"javascript.updateImportsOnFileMove.enabled": "always",
+	"typescript.tsserver.log": "off",
+	"typescript.updateImportsOnFileMove.enabled": "always",
+	"git.autorefresh": false,
+	"gitlens.views.repositories.autoRefresh": false,
+	"markdown.preview.fontFamily": "-apple-system, Hack Nerd Font Mono, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif",
+	"lldb.library": "/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/LLDB",
+	"lldb.launch.expressions": "native",
+	"typescript.enablePromptUseWorkspaceTsdk": true,
+	"typescript.tsdk": "/node_modules/typescript/lib",
+	"editor.codeActionsOnSave": {},
+	"editor.accessibilitySupport": "on",
+	"errorLens.enabled": true,
+	"liveshare.accessibility.soundsEnabled": false,
+	"accessibility.signalOptions.volume": 0,
+	"smearcursor.max_length": 900,
+	"smearcursor.tail_shrink": 0.2,
+	"editor.cursorBlinking": "phase",
+	"editor.cursorStyle": "underline",
+	"extensions.ignoreRecommendations": true,
+	"vscode-neovim.neovimInitVimPaths.darwin": "~/.config/nvim/init.lua",
+	// bind 2 or more commands to one command
+	"multiCommand.commands": [
+		{
+			"command": "multiCommand.formatAndFix",
+			"sequence": [
+				"editor.action.formatDocument",
+				"eslint.executeAutofix",
+				//"swiftlint.fixDocument",
+			]
+		}
+	],
+	"whichkey.delay": 0,
+	"whichkey.sortOrder": "typeThenCustom",
+	"whichkey.bindings": [
+		{
+			"key": ";",
+			"name": "commands",
+			"type": "command",
+			"command": "workbench.action.showCommands"
+		},
+		{
+			"key": "a",
+			"name": "Editor actions",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "h",
+					"name": "Fold component",
+					"type": "command",
+					"command": "editor.fold"
+				},
+				{
+					"key": "l",
+					"name": "Un-fold",
+					"type": "command",
+					"command": "editor.unfold"
+				},
+				{
+					"key": "n",
+					"name": "Next copilot suggestion",
+					"type": "command",
+					"command": "workbench.action.compareEditor.nextChange"
+				},
+			]
+		},
+		{
+			"key": "k",
+			"name": "Close active editor group",
+			"type": "command",
+			"command": "workbench.action.closeEditorsInGroup"
+		},
+		{
+			"key": "x",
+			"name": "Open project in XCode",
+			"type": "command",
+			"command": "sweetpad.build.openXcode"
+		},
+		{
+			"key": "q",
+			"name": "Kill Terminal",
+			"type": "command",
+			"command": "workbench.action.terminal.kill"
+		},
+		{
+			"key": "t",
+			"name": "Toggle Terminal",
+			"type": "command",
+			"command": "workbench.action.togglePanel"
+		},
+		{
+			"key": "b",
+			"name": "Buffers/Editors...",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "b",
+					"name": "Show all buffers/editors",
+					"type": "command",
+					"command": "workbench.action.showAllEditors"
+				},
+				{
+					"key": "m",
+					"name": "Close other editors",
+					"type": "command",
+					"command": "workbench.action.closeOtherEditors"
+				},
+				{
+					"key": "u",
+					"name": "Reopen closed editor",
+					"type": "command",
+					"command": "workbench.action.reopenClosedEditor"
+				},
+				{
+					"key": "y",
+					"name": "Copy buffer to clipboard",
+					"type": "commands",
+					"commands": [
+						"editor.action.selectAll",
+						"editor.action.clipboardCopyAction",
+						"cancelSelection"
+					]
+				}
+			]
+		},
+		{
+			"key": "e",
+			"name": "Toggle Explorer",
+			"type": "command",
+			"command": "workbench.action.toggleSidebarVisibility"
+		},
+		{
+			"key": "f",
+			"name": "Find & Replace...",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "f",
+					"name": "File",
+					"type": "command",
+					"command": "editor.action.startFindReplaceAction"
+				},
+				{
+					"key": "s",
+					"name": "Symbol",
+					"type": "command",
+					"command": "editor.action.rename",
+					"when": "editorHasRenameProvider && editorTextFocus && !editorReadonly"
+				},
+				{
+					"key": "p",
+					"name": "Project",
+					"type": "command",
+					"command": "workbench.action.replaceInFiles"
+				}
+			]
+		},
+		{
+			"key": "h",
+			"name": "Split Horizontal",
+			"type": "command",
+			"command": "workbench.action.splitEditorDown"
+		},
+		{
+			"key": "s",
+			"name": "Search...",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "f",
+					"name": "files",
+					"type": "command",
+					"command": "workbench.action.quickOpen"
+				},
+				{
+					"key": "t",
+					"name": "text",
+					"type": "command",
+					"command": "workbench.action.findInFiles"
+				}
+			]
+		},
+		{
+			"key": "v",
+			"name": "Split Vertical",
+			"type": "command",
+			"command": "workbench.action.splitEditor"
+		},
+		{
+			"key": "z",
+			"name": "Toggle zen mode",
+			"type": "command",
+			"command": "workbench.action.toggleZenMode"
+		},
+		{
+			"key": "p",
+			"name": "View problems",
+			"type": "command",
+			"command": "workbench.actions.view.problems"
+		},
+	],
+	"editor.suggestSelection": "first",
+	"files.exclude": {
+		"**/.classpath": true,
+		"**/.project": true,
+		"**/.settings": true,
+		"**/.factorypath": true
+	},
+	"mssql.connectionGroups": [
+		{
+			"name": "ROOT",
+			"id": "A5308A6D-93EA-4FB8-BC62-B32B6E4A2497"
+		}
+	],
+	"mssql.connections": [],
+	//custom styling
+	//which key settings
+	"whichkey.bindingOverrides": [
+		{
+			"keys": "f",
+			"name": "Find",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "f",
+					"name": "search in current editor",
+					"type": "command",
+					"command": "fuzzySearch.activeTextEditor"
+				},
+				{
+					"key": "p",
+					"name": "search codebase",
+					"type": "command",
+					"command": "workbench.action.quickTextSearch"
+				}
+			]
+		},
+		{
+			"key": "p",
+			"name": "View problems",
+			"type": "command",
+			"command": "workbench.actions.view.problems"
+		},
+		{
+			"keys": "s",
+			"name": "Swift",
+			"type": "bindings",
+			"bindings": [
+				{
+					"key": "b",
+					"name": "run ios build",
+					"type": "command",
+					"command": "sweetpad.build.launch"
+				},
+				{
+					"key": "t",
+					"name": "test project",
+					"type": "command",
+					"command": "sweetpad.build.test"
+				},
+				{
+					"key": "c",
+					"name": "clear diagnostics",
+					"type": "command",
+					"command": "swift.clearDiagnosticsCollection"
+				},
+				{
+					"key": "g",
+					"name": "generate build.json",
+					"type": "command",
+					"command": "sweetpad.build.generateBuildServerConfig"
+				},
+				{
+					"key": "d",
+					"name": "select destination",
+					"type": "command",
+					"command": "sweetpad.destinations.select"
+				},
+				{
+					"key": "l",
+					"name": "clean project",
+					"type": "command",
+					"command": "sweetpad.build.clean"
+				}
+			]
+		},
+		{
+			"keys": "l",
+			"name": "Format and Lint document",
+			"type": "command",
+			"command": "multiCommand.formatAndFix"
+		},
+		{
+			"key": "p",
+			"name": "View problems",
+			"type": "command",
+			"command": "workbench.actions.view.problems"
+		},
+		// remove defaults
+		{
+			"keys": "e",
+			"position": -1
+		},
+		{
+			"keys": "q",
+			"position": -1
+		},
+		{
+			"keys": "h",
+			"position": -1
+		},
+		{
+			"keys": "v",
+			"position": -1
+		},
+		{
+			"keys": "z",
+			"position": -1
+		}
+	],
+	"editor.snippets.codeActions.enabled": false,
+	"git.blame.editorDecoration.enabled": false,
+	"vscode_vibrancy.opacity": -1,
+	"vscode_vibrancy.refreshInterval": 1000,
+	"chat.commandCenter.enabled": false,
+	"gitlens.ai.model": "vscode",
+	"gitlens.ai.vscode.model": "copilot:gpt-4.1",
+	"animations.CursorAnimationOptions": {
+		"Color": "#ff14dc",
+		"TrailLength": 50
+	},
+	"animations.Scrolling": "Slide",
+	"workbench.panel.showLabels": false,
+	"smearcursor.tip_shrink": 1,
+	"animations.UseCursorColorForCursorAnimation": true,
+	"animations.CursorAnimation": true,
+	"workbench.activityBar.location": "top",
+	"files.saveConflictResolution": "overwriteFileOnDisk",
+	"vscode-neovim.revealCursorScrollLine": true,
+	"git.blame.statusBarItem.enabled": false,
+	"editor.wrappingStrategy": "advanced",
+	"editor.wrappingIndent": "deepIndent",
+	"workbench.navigationControl.enabled": false,
+	"workbench.layoutControl.enabled": false,
+	"window.commandCenter": false,
+	"vscode_vibrancy.imports": [],
+	"github.copilot.nextEditSuggestions.enabled": false,
+	"animations.Enabled": true,
+	"animations.Active": "Indent",
+	"vscode-neovim.neovimInitVimPaths.linux": "~/.config/nvim/init.lua",
+	"vscode_vibrancy.theme": "Catppuccin Mocha",
+	"editor.guides.bracketPairs": "active",
+	"editor.bracketPairColorization.independentColorPoolPerBracketType": false,
+	"tailwindCSS.emmetCompletions": true,
+	"chat.instructionsFilesLocations": {
+		"~/.vscode/instructions": true
+	},
+	"editor.allowVariableFontsInAccessibilityMode": true,
+	"errorLens.fontStyleItalic": true,
+	"jdk.telemetry.enabled": false,
+	"GitHooks.viewContainerDis:play": true,
+	"vscode_custom_css.imports": [
+		"file:///Users/enzoenrico/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js",
+		"file:///Users/enzoenrico/.vscode/extensions/yesitsfebreeze.smearcursor-1.2.0/_smearcursor.js"
+	],
+	"path-intellisense.showHiddenFiles": true,
+	"errorLens.enabledDiagnosticLevels": [
+		"warning",
+		"info",
+		"error"
+	],
+	"swiftlint.autoLintWorkspace": false,
+	"sweetpad.format.args": [
+		"--parallel",
+		"--configuration",
+		"/Users/enzoenrico/.config/swift/config.json",
+		"--in-place",
+		"${file}"
+	],
+	"editor.comments.insertSpace": false,
+	"chat.tools.terminal.autoApprove": {
+		"mkdir": true
+	},
+	"github.copilot.enable": {
+		"*": false,
+		"plaintext": false,
+		"markdown": false,
+		"scminput": false
+	},
+	"githubPullRequests.pullBranch": "never",
+	"git.suggestSmartCommit": false,
+	"diffEditor.ignoreTrimWhitespace": false,
+	"workbench.preferredLightColorTheme": "Cursor Light",
+	"editor.fontSize": 16,
+	"[json]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	},
+	"update.releaseTrack": "dev",
+	"update.mode": "silentlyApplyOnQuit",
+	"[swift]": {
+		"editor.defaultFormatter": "sweetpad.sweetpad"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	},
+	"apc.imports": [
+		"file:///Users/enzoenrico/.cursor/extensions/brandonkirbyson.vscode-animations-2.0.1-universal/dist/updateHandler.js"
+	],
+	"editor.cursorSmoothCaretAnimation": "on",
+	"workbench.reduceMotion": "off",
+	"python.condaPath": "conda",
+	"cursor.general.fontSmoothingAntialiased": true
+}

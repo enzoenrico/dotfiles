@@ -16,3 +16,5 @@
 	provider = generic
 [push]
 	autoSetupRemote = true
+[credential "https://origin.cursor.com"]
+	provider = generic

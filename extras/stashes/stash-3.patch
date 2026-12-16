@@ -1,0 +1,590 @@
+# stash@{3}: WIP on main: 8215790 fix: fetch presence on startup
+# stash commit: e9a4e8f2a80837ad8cd96804ff7c6b35253956b9
+# apply with: git apply extras/stashes/stash-3.patch
+diff --git a/.config/karabiner/automatic_backups/karabiner_20250409.json b/.config/karabiner/automatic_backups/karabiner_20250409.json
+new file mode 100644
+index 0000000..df6e8bc
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20250409.json
+@@ -0,0 +1,9 @@
++{
++    "profiles": [
++        {
++            "name": "Default profile",
++            "selected": true,
++            "virtual_hid_keyboard": { "keyboard_type_v2": "iso" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20250424.json b/.config/karabiner/automatic_backups/karabiner_20250424.json
+new file mode 100644
+index 0000000..e32e5f4
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20250424.json
+@@ -0,0 +1,24 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20250611.json b/.config/karabiner/automatic_backups/karabiner_20250611.json
+new file mode 100644
+index 0000000..aca870d
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20250611.json
+@@ -0,0 +1,28 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                },
++                {
++                    "from": { "key_code": "right_command" },
++                    "to": [{ "key_code": "right_control" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20250618.json b/.config/karabiner/automatic_backups/karabiner_20250618.json
+new file mode 100644
+index 0000000..fc42bb3
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20250618.json
+@@ -0,0 +1,63 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "devices": [
++                {
++                    "identifiers": {
++                        "is_keyboard": true,
++                        "product_id": 42,
++                        "vendor_id": 9610
++                    },
++                    "simple_modifications": [
++                        {
++                            "from": { "key_code": "left_command" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "left_control" },
++                            "to": [{ "key_code": "f18" }]
++                        },
++                        {
++                            "from": { "key_code": "left_option" },
++                            "to": [{ "key_code": "left_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_command" },
++                            "to": [{ "key_code": "right_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_control" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "right_option" },
++                            "to": [{ "key_code": "right_control" }]
++                        }
++                    ]
++                }
++            ],
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                },
++                {
++                    "from": { "key_code": "right_command" },
++                    "to": [{ "key_code": "right_control" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20251022.json b/.config/karabiner/automatic_backups/karabiner_20251022.json
+new file mode 100644
+index 0000000..ded8985
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20251022.json
+@@ -0,0 +1,63 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "devices": [
++                {
++                    "identifiers": {
++                        "is_keyboard": true,
++                        "product_id": 42,
++                        "vendor_id": 9610
++                    },
++                    "simple_modifications": [
++                        {
++                            "from": { "key_code": "left_command" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "left_control" },
++                            "to": [{ "key_code": "left_control" }]
++                        },
++                        {
++                            "from": { "key_code": "left_option" },
++                            "to": [{ "key_code": "left_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_command" },
++                            "to": [{ "key_code": "right_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_control" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "right_option" },
++                            "to": [{ "key_code": "right_control" }]
++                        }
++                    ]
++                }
++            ],
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                },
++                {
++                    "from": { "key_code": "right_command" },
++                    "to": [{ "key_code": "right_control" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20251213.json b/.config/karabiner/automatic_backups/karabiner_20251213.json
+new file mode 100644
+index 0000000..febc525
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20251213.json
+@@ -0,0 +1,81 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "devices": [
++                {
++                    "fn_function_keys": [
++                        {
++                            "from": { "key_code": "f1" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f2" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f3" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f4" },
++                            "to": [{ "key_code": "vk_none" }]
++                        }
++                    ],
++                    "identifiers": {
++                        "is_keyboard": true,
++                        "product_id": 42,
++                        "vendor_id": 9610
++                    },
++                    "simple_modifications": [
++                        {
++                            "from": { "key_code": "left_command" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "left_control" },
++                            "to": [{ "key_code": "left_control" }]
++                        },
++                        {
++                            "from": { "key_code": "left_option" },
++                            "to": [{ "key_code": "left_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_command" },
++                            "to": [{ "key_code": "right_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_control" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "right_option" },
++                            "to": [{ "key_code": "right_control" }]
++                        }
++                    ]
++                }
++            ],
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                },
++                {
++                    "from": { "key_code": "right_command" },
++                    "to": [{ "key_code": "right_control" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/karabiner/automatic_backups/karabiner_20260205.json b/.config/karabiner/automatic_backups/karabiner_20260205.json
+new file mode 100644
+index 0000000..febc525
+--- /dev/null
++++ b/.config/karabiner/automatic_backups/karabiner_20260205.json
+@@ -0,0 +1,81 @@
++{
++    "global": { "show_in_menu_bar": false },
++    "profiles": [
++        {
++            "devices": [
++                {
++                    "fn_function_keys": [
++                        {
++                            "from": { "key_code": "f1" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f2" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f3" },
++                            "to": [{ "key_code": "vk_none" }]
++                        },
++                        {
++                            "from": { "key_code": "f4" },
++                            "to": [{ "key_code": "vk_none" }]
++                        }
++                    ],
++                    "identifiers": {
++                        "is_keyboard": true,
++                        "product_id": 42,
++                        "vendor_id": 9610
++                    },
++                    "simple_modifications": [
++                        {
++                            "from": { "key_code": "left_command" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "left_control" },
++                            "to": [{ "key_code": "left_control" }]
++                        },
++                        {
++                            "from": { "key_code": "left_option" },
++                            "to": [{ "key_code": "left_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_command" },
++                            "to": [{ "key_code": "right_command" }]
++                        },
++                        {
++                            "from": { "key_code": "right_control" },
++                            "to": [{ "key_code": "left_option" }]
++                        },
++                        {
++                            "from": { "key_code": "right_option" },
++                            "to": [{ "key_code": "right_control" }]
++                        }
++                    ]
++                }
++            ],
++            "name": "Default profile",
++            "selected": true,
++            "simple_modifications": [
++                {
++                    "from": { "apple_vendor_top_case_key_code": "keyboard_fn" },
++                    "to": [{ "key_code": "f18" }]
++                },
++                {
++                    "from": { "key_code": "caps_lock" },
++                    "to": [{ "key_code": "escape" }]
++                },
++                {
++                    "from": { "key_code": "escape" },
++                    "to": [{ "key_code": "caps_lock" }]
++                },
++                {
++                    "from": { "key_code": "right_command" },
++                    "to": [{ "key_code": "right_control" }]
++                }
++            ],
++            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
++        }
++    ]
++}
+\ No newline at end of file
+diff --git a/.config/nvim/lua/configs/typescript.lua b/.config/nvim/lua/configs/typescript.lua
+new file mode 100644
+index 0000000..cb1b23c
+--- /dev/null
++++ b/.config/nvim/lua/configs/typescript.lua
+@@ -0,0 +1,100 @@
++--- TypeScript / React (TSX): LSP, treesitter parsers, and formatting — loaded on demand.
++local M = {}
++
++local TS_FTS = { "typescript", "typescriptreact" }
++
++local TS_PARSERS = { "typescript", "tsx", "javascript", "jsx" }
++
++local function ensure_mason_tools()
++  if vim.fn.executable "typescript-language-server" == 1 then
++    return
++  end
++
++  local ok, registry = pcall(require, "mason-registry")
++  if not ok then
++    return
++  end
++
++  pcall(registry.refresh, registry)
++
++  local pkg_name = registry.has_package "typescript-language-server" and "typescript-language-server"
++    or registry.has_package "vtsls" and "vtsls"
++
++  if not pkg_name then
++    return
++  end
++
++  local pkg = registry.get_package(pkg_name)
++  if not pkg:is_installed() then
++    pkg:install()
++  end
++end
++
++function M.setup_lsp()
++  vim.lsp.config("ts_ls", {
++    filetypes = TS_FTS,
++    settings = {
++      typescript = {
++        inlayHints = {
++          includeInlayParameterNameHints = "all",
++          includeInlayFunctionParameterTypeHints = true,
++          includeInlayVariableTypeHints = true,
++        },
++        preferences = {
++          importModuleSpecifierPreference = "non-relative",
++        },
++      },
++      javascript = {
++        inlayHints = {
++          includeInlayParameterNameHints = "all",
++          includeInlayFunctionParameterTypeHints = true,
++          includeInlayVariableTypeHints = true,
++        },
++      },
++    },
++  })
++
++  vim.lsp.enable("ts_ls")
++end
++
++function M.setup_treesitter()
++  require("nvim-treesitter").install(TS_PARSERS)
++
++  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
++    if vim.api.nvim_buf_is_valid(buf) and vim.tbl_contains(TS_FTS, vim.bo[buf].filetype) then
++      pcall(vim.treesitter.start, buf)
++    end
++  end
++end
++
++function M.setup_format()
++  if vim.fn.executable "prettier" ~= 1 then
++    return
++  end
++
++  local ok, conform = pcall(require, "conform")
++  if not ok then
++    return
++  end
++
++  local formatters = { "prettier" }
++  for _, ft in ipairs(TS_FTS) do
++    conform.formatters_by_ft[ft] = formatters
++  end
++end
++
++local setup_done = false
++
++function M.setup()
++  if setup_done then
++    return
++  end
++  setup_done = true
++
++  ensure_mason_tools()
++  M.setup_lsp()
++  M.setup_treesitter()
++  M.setup_format()
++end
++
++return M
+diff --git a/.config/nvim/lua/plugins/cursor.lua b/.config/nvim/lua/plugins/cursor.lua
+new file mode 100644
+index 0000000..398448a
+--- /dev/null
++++ b/.config/nvim/lua/plugins/cursor.lua
+@@ -0,0 +1,41 @@
++-- Cursor agent sidebar (local dev: ~/code/cursor.nvim/cursor.nvim)
++return {
++  {
++    dir = vim.fn.expand("~/code/cursor.nvim/cursor.nvim"),
++    name = "cursor.nvim",
++    cond = function()
++      return not vim.g.vscode
++    end,
++    cmd = {
++      "CursorChat",
++      "CursorAsk",
++      "CursorStop",
++      "CursorStatus",
++      "CursorVersion",
++      "CursorToggle",
++      "CursorFocus",
++      "CursorNew",
++      "CursorEdit",
++      "CursorHistory",
++      "CursorModel",
++      "CursorZen",
++      "CursorApply",
++      "CursorApplyAll",
++      "CursorDebug",
++      "CursorLog",
++      "CursorLogClear",
++    },
++    opts = {
++      cmd = "cursor-agent",
++      keymaps = true,
++      trust = true,
++      agent = { mode = "interactive" },
++      ui = {
++        layout = "right",
++        width = 30,
++        context_height = 3,
++        show_hints = true,
++      },
++    },
++  },
++}
+diff --git a/.config/nvim/lua/plugins/typescript.lua b/.config/nvim/lua/plugins/typescript.lua
+new file mode 100644
+index 0000000..6ec8b82
+--- /dev/null
++++ b/.config/nvim/lua/plugins/typescript.lua
+@@ -0,0 +1,30 @@
++return {
++  {
++    "nvim-treesitter/nvim-treesitter",
++    ft = { "typescript", "typescriptreact" },
++    opts = function(_, opts)
++      opts.ensure_installed = opts.ensure_installed or {}
++
++      for _, parser in ipairs { "typescript", "tsx", "javascript", "jsx" } do
++        if not vim.tbl_contains(opts.ensure_installed, parser) then
++          table.insert(opts.ensure_installed, parser)
++        end
++      end
++
++      return opts
++    end,
++  },
++
++  {
++    "typescript-tooling",
++    virtual = true,
++    ft = { "typescript", "typescriptreact" },
++    dependencies = {
++      "neovim/nvim-lspconfig",
++      "nvim-treesitter/nvim-treesitter",
++    },
++    config = function()
++      require("configs.typescript").setup()
++    end,
++  },
++}

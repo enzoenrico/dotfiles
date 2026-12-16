@@ -1,0 +1,13 @@
+{
+  "name": "Deno",
+  "command": "deno",
+  "args": ["lsp"],
+  "languageIds": ["typescript", "javascript", "typescriptreact", "javascriptreact"],
+  "filePatterns": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
+  "initializationOptions": {
+    "enable": true,
+    "lint": true,
+    "unstable": false
+  }
+}
+

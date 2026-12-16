@@ -51,3 +51,7 @@ if ! command -v anifetch >/dev/null 2>&1; then
 fi
 
 echo "Installed dotfiles from $DOTFILES"
+
+if [[ -x "$DOTFILES/restore-extras.sh" ]]; then
+  echo "Tip: run $DOTFILES/restore-extras.sh to restore the extra configs (shell rc files, Cursor, Claude, skills, Warp, opencode, ~/.local scripts)"
+fi

@@ -1,0 +1,20 @@
+# stash@{2}: WIP on main: fcc029a feat(nvim): toggle ai terminal floats instead of restarting
+# stash commit: c073bf5f8709bf7b657972f1b11e9391ecdbfd8f
+# apply with: git apply extras/stashes/stash-2.patch
+diff --git a/.config/kanata/kanata.kbd b/.config/kanata/kanata.kbd
+index 7f63645..ef55af2 100644
+--- a/.config/kanata/kanata.kbd
++++ b/.config/kanata/kanata.kbd
+@@ -59,9 +59,9 @@
+   sc-hr (tap-hold-release-keys $tap-time $hold-time (multi ; @tap) rsft $right-hand-keys)
+ 
+   h-nav (fork h (unshift left) (lsft))
+-  j-nav (fork @j-hr (unshift down) (lsft))
+-  k-nav (fork @k-hr (unshift up) (lsft))
+-  l-nav (fork @l-hr (unshift right) (lsft))
++  j-nav (fork @j-hr (tap-hold-release-keys $tap-time $hold-time (unshift down) rmet $right-hand-keys) (lsft))
++  k-nav (fork @k-hr (tap-hold-release-keys $tap-time $hold-time (unshift up) ralt $right-hand-keys) (lsft))
++  l-nav (fork @l-hr (tap-hold-release-keys $tap-time $hold-time (unshift right) rctl $right-hand-keys) (lsft))
+ )
+ 
+ (deflayer base

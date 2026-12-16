@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+plans_dir="${CURSOR_PLANS_DIR:-$HOME/.cursor/plans}"
+
+if [[ ! -d "$plans_dir" ]]; then
+  echo "cursor-plan: no plans directory at $plans_dir" >&2
+  exit 1
+fi
+
+latest=""
+latest_mtime=0
+
+for plan in "$plans_dir"/*.plan.md; do
+  [[ -f "$plan" ]] || continue
+  mtime=$(stat -f %m "$plan")
+  if (( mtime > latest_mtime )); then
+    latest_mtime=$mtime
+    latest=$plan
+  fi
+done
+
+if [[ -z "$latest" ]]; then
+  echo "cursor-plan: no .plan.md files in $plans_dir" >&2
+  exit 1
+fi
+
+exec nvim "$latest" "$@"

@@ -1,0 +1,2 @@
+resume-tailoring-skill https://github.com/varunr89/resume-tailoring-skill.git 9a4a0f20f5983d1b533627b8c5191acd1ca0cd89
+claude-skill-app-onboarding-questionnaire https://github.com/adamlyttleapps/claude-skill-app-onboarding-questionnaire.git 5bc4786d80f2c23de60b3ba02773e919ed8fd091

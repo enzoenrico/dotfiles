@@ -1,0 +1,43 @@
+{
+	//UIkit
+	"UIKit lazy var subview": {
+		"prefix": "lvs",
+		"body": [
+			"private(set) lazy var $1 = {",
+			" let $2 = $3 ",
+			" $2.translatesAutoresizingMaskIntoConstraints = false ",
+			" return $2 ",
+			"}()$0"
+		]
+	},
+	"UIKit Label ": {
+		"prefix": "lbl",
+		"body": [
+			"private(set) lazy var label = {",
+			" let lbl = UILabel()",
+			" lbl.text = '$0hallo'",
+			" lbl.translatesAutoresizingMaskIntoConstraints = false",
+			" return lbl",
+			"}()"
+		]
+	},
+	
+	// Comments
+	"MARK": {
+		"prefix": "//mark",
+		"body": [
+			"// MARK: - $1"
+		]
+	},
+	"File header": {
+		 "prefix": "////",
+		 "body":[
+		 "//",
+		 "//  ${TM_FILENAME}",
+		 "//  ${WORKSPACE_NAME}",
+		 "//",
+		 "//  Created by Enzo Enrico on ${CURRENT_DATE}/${CURRENT_MONTH}/${CURRENT_YEAR/\\d\\d(\\d\\d)/$1/}.",
+		 "//"
+		 ]
+	 }
+}

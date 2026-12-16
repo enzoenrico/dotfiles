@@ -1,0 +1,1184 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "railway": {
+      "enabled": true,
+      "type": "remote",
+      "url": "https://mcp.railway.com"
+    }
+  },
+  "permission": {
+    "skill": {
+      "*": "allow"
+    }
+  },
+  "plugin": [
+    "cursor-acp"
+  ],
+  "provider": {
+    "cursor-acp": {
+      "models": {
+        "auto": {
+          "cost": {
+            "cache_read": 0.25,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 6
+          },
+          "name": "Auto"
+        },
+        "claude-4-sonnet": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4"
+        },
+        "claude-4-sonnet-thinking": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4 Thinking"
+        },
+        "claude-4.5-opus-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.5"
+        },
+        "claude-4.5-opus-high-thinking": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.5 Thinking"
+        },
+        "claude-4.5-sonnet": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "context_over_200k": {
+              "cache_read": 0.6,
+              "cache_write": 7.5,
+              "input": 6,
+              "output": 22.5
+            },
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4.5"
+        },
+        "claude-4.5-sonnet-thinking": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "context_over_200k": {
+              "cache_read": 0.6,
+              "cache_write": 7.5,
+              "input": 6,
+              "output": 22.5
+            },
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4.5 Thinking"
+        },
+        "claude-4.6-opus-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.6 1M"
+        },
+        "claude-4.6-opus-high-thinking": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.6 1M Thinking"
+        },
+        "claude-4.6-opus-high-thinking-fast": {
+          "cost": {
+            "cache_read": 3,
+            "cache_write": 37.5,
+            "input": 30,
+            "output": 150
+          },
+          "name": "Opus 4.6 1M Thinking Fast"
+        },
+        "claude-4.6-opus-max": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.6 1M Max"
+        },
+        "claude-4.6-opus-max-thinking": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.6 1M Max Thinking"
+        },
+        "claude-4.6-opus-max-thinking-fast": {
+          "cost": {
+            "cache_read": 3,
+            "cache_write": 37.5,
+            "input": 30,
+            "output": 150
+          },
+          "name": "Opus 4.6 1M Max Thinking Fast"
+        },
+        "claude-4.6-sonnet-medium": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "context_over_200k": {
+              "cache_read": 0.6,
+              "cache_write": 7.5,
+              "input": 6,
+              "output": 22.5
+            },
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4.6 1M"
+        },
+        "claude-4.6-sonnet-medium-thinking": {
+          "cost": {
+            "cache_read": 0.3,
+            "cache_write": 3.75,
+            "context_over_200k": {
+              "cache_read": 0.6,
+              "cache_write": 7.5,
+              "input": 6,
+              "output": 22.5
+            },
+            "input": 3,
+            "output": 15
+          },
+          "name": "Sonnet 4.6 1M Thinking"
+        },
+        "claude-fable-5-high": {
+          "name": "Fable 5 1M (NO ZDR)"
+        },
+        "claude-fable-5-low": {
+          "name": "Fable 5 1M Low (NO ZDR)"
+        },
+        "claude-fable-5-max": {
+          "name": "Fable 5 1M Max (NO ZDR)"
+        },
+        "claude-fable-5-medium": {
+          "name": "Fable 5 1M Medium (NO ZDR)"
+        },
+        "claude-fable-5-thinking-high": {
+          "name": "Fable 5 1M Thinking (NO ZDR)"
+        },
+        "claude-fable-5-thinking-low": {
+          "name": "Fable 5 1M Low Thinking (NO ZDR)"
+        },
+        "claude-fable-5-thinking-max": {
+          "name": "Fable 5 1M Max Thinking (NO ZDR)"
+        },
+        "claude-fable-5-thinking-medium": {
+          "name": "Fable 5 1M Medium Thinking (NO ZDR)"
+        },
+        "claude-fable-5-thinking-xhigh": {
+          "name": "Fable 5 1M Extra High Thinking (NO ZDR)"
+        },
+        "claude-fable-5-xhigh": {
+          "name": "Fable 5 1M Extra High (NO ZDR)"
+        },
+        "claude-opus-4-7-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M High"
+        },
+        "claude-opus-4-7-high-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M High Fast"
+        },
+        "claude-opus-4-7-low": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Low"
+        },
+        "claude-opus-4-7-low-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Low Fast"
+        },
+        "claude-opus-4-7-max": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Max"
+        },
+        "claude-opus-4-7-max-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Max Fast"
+        },
+        "claude-opus-4-7-medium": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Medium"
+        },
+        "claude-opus-4-7-medium-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Medium Fast"
+        },
+        "claude-opus-4-7-thinking-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M High Thinking"
+        },
+        "claude-opus-4-7-thinking-high-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M High Thinking Fast"
+        },
+        "claude-opus-4-7-thinking-low": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Low Thinking"
+        },
+        "claude-opus-4-7-thinking-low-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Low Thinking Fast"
+        },
+        "claude-opus-4-7-thinking-max": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Max Thinking"
+        },
+        "claude-opus-4-7-thinking-max-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Max Thinking Fast"
+        },
+        "claude-opus-4-7-thinking-medium": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Medium Thinking"
+        },
+        "claude-opus-4-7-thinking-medium-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Medium Thinking Fast"
+        },
+        "claude-opus-4-7-thinking-xhigh": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Thinking"
+        },
+        "claude-opus-4-7-thinking-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Thinking Fast"
+        },
+        "claude-opus-4-7-xhigh": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M"
+        },
+        "claude-opus-4-7-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 6.25,
+            "input": 5,
+            "output": 25
+          },
+          "name": "Opus 4.7 1M Fast"
+        },
+        "claude-opus-4-8-high": {
+          "name": "Opus 4.8 1M"
+        },
+        "claude-opus-4-8-high-fast": {
+          "name": "Opus 4.8 1M Fast"
+        },
+        "claude-opus-4-8-low": {
+          "name": "Opus 4.8 1M Low"
+        },
+        "claude-opus-4-8-low-fast": {
+          "name": "Opus 4.8 1M Low Fast"
+        },
+        "claude-opus-4-8-max": {
+          "name": "Opus 4.8 1M Max"
+        },
+        "claude-opus-4-8-max-fast": {
+          "name": "Opus 4.8 1M Max Fast"
+        },
+        "claude-opus-4-8-medium": {
+          "name": "Opus 4.8 1M Medium"
+        },
+        "claude-opus-4-8-medium-fast": {
+          "name": "Opus 4.8 1M Medium Fast"
+        },
+        "claude-opus-4-8-thinking-high": {
+          "name": "Opus 4.8 1M Thinking"
+        },
+        "claude-opus-4-8-thinking-high-fast": {
+          "name": "Opus 4.8 1M Thinking Fast"
+        },
+        "claude-opus-4-8-thinking-low": {
+          "name": "Opus 4.8 1M Low Thinking"
+        },
+        "claude-opus-4-8-thinking-low-fast": {
+          "name": "Opus 4.8 1M Low Thinking Fast"
+        },
+        "claude-opus-4-8-thinking-max": {
+          "name": "Opus 4.8 1M Max Thinking"
+        },
+        "claude-opus-4-8-thinking-max-fast": {
+          "name": "Opus 4.8 1M Max Thinking Fast"
+        },
+        "claude-opus-4-8-thinking-medium": {
+          "name": "Opus 4.8 1M Medium Thinking"
+        },
+        "claude-opus-4-8-thinking-medium-fast": {
+          "name": "Opus 4.8 1M Medium Thinking Fast"
+        },
+        "claude-opus-4-8-thinking-xhigh": {
+          "name": "Opus 4.8 1M Extra High Thinking"
+        },
+        "claude-opus-4-8-thinking-xhigh-fast": {
+          "name": "Opus 4.8 1M Extra High Thinking Fast"
+        },
+        "claude-opus-4-8-xhigh": {
+          "name": "Opus 4.8 1M Extra High"
+        },
+        "claude-opus-4-8-xhigh-fast": {
+          "name": "Opus 4.8 1M Extra High Fast"
+        },
+        "composer-2.5": {
+          "name": "Composer 2.5"
+        },
+        "composer-2.5-fast": {
+          "name": "Composer 2.5 Fast"
+        },
+        "gemini-3-flash": {
+          "cost": {
+            "cache_read": 0.05,
+            "cache_write": 0.5,
+            "input": 0.5,
+            "output": 3
+          },
+          "name": "Gemini 3 Flash"
+        },
+        "gemini-3.1-pro": {
+          "cost": {
+            "cache_read": 0.2,
+            "cache_write": 2,
+            "context_over_200k": {
+              "cache_read": 0.4,
+              "cache_write": 4,
+              "input": 4,
+              "output": 18
+            },
+            "input": 2,
+            "output": 12
+          },
+          "name": "Gemini 3.1 Pro"
+        },
+        "gemini-3.5-flash": {
+          "name": "Gemini 3.5 Flash"
+        },
+        "gpt-5-mini": {
+          "cost": {
+            "cache_read": 0.025,
+            "cache_write": 0.25,
+            "input": 0.25,
+            "output": 2
+          },
+          "name": "GPT-5 Mini"
+        },
+        "gpt-5.1": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "GPT-5.1"
+        },
+        "gpt-5.1-codex-max-high": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max High"
+        },
+        "gpt-5.1-codex-max-high-fast": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max High Fast"
+        },
+        "gpt-5.1-codex-max-low": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max Low"
+        },
+        "gpt-5.1-codex-max-low-fast": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max Low Fast"
+        },
+        "gpt-5.1-codex-max-medium": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max"
+        },
+        "gpt-5.1-codex-max-medium-fast": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max Medium Fast"
+        },
+        "gpt-5.1-codex-max-xhigh": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max Extra High"
+        },
+        "gpt-5.1-codex-max-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "Codex 5.1 Max Extra High Fast"
+        },
+        "gpt-5.1-codex-mini": {
+          "cost": {
+            "cache_read": 0.025,
+            "cache_write": 0.25,
+            "input": 0.25,
+            "output": 2
+          },
+          "name": "Codex 5.1 Mini"
+        },
+        "gpt-5.1-codex-mini-high": {
+          "cost": {
+            "cache_read": 0.025,
+            "cache_write": 0.25,
+            "input": 0.25,
+            "output": 2
+          },
+          "name": "Codex 5.1 Mini High"
+        },
+        "gpt-5.1-codex-mini-low": {
+          "cost": {
+            "cache_read": 0.025,
+            "cache_write": 0.25,
+            "input": 0.25,
+            "output": 2
+          },
+          "name": "Codex 5.1 Mini Low"
+        },
+        "gpt-5.1-high": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "GPT-5.1 High"
+        },
+        "gpt-5.1-low": {
+          "cost": {
+            "cache_read": 0.125,
+            "cache_write": 1.25,
+            "input": 1.25,
+            "output": 10
+          },
+          "name": "GPT-5.1 Low"
+        },
+        "gpt-5.2": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2"
+        },
+        "gpt-5.2-codex": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2"
+        },
+        "gpt-5.2-codex-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 Fast"
+        },
+        "gpt-5.2-codex-high": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 High"
+        },
+        "gpt-5.2-codex-high-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 High Fast"
+        },
+        "gpt-5.2-codex-low": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 Low"
+        },
+        "gpt-5.2-codex-low-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 Low Fast"
+        },
+        "gpt-5.2-codex-xhigh": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 Extra High"
+        },
+        "gpt-5.2-codex-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.2 Extra High Fast"
+        },
+        "gpt-5.2-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 Fast"
+        },
+        "gpt-5.2-high": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 High"
+        },
+        "gpt-5.2-high-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 High Fast"
+        },
+        "gpt-5.2-low": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 Low"
+        },
+        "gpt-5.2-low-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 Low Fast"
+        },
+        "gpt-5.2-xhigh": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 Extra High"
+        },
+        "gpt-5.2-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "GPT-5.2 Extra High Fast"
+        },
+        "gpt-5.3-codex": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3"
+        },
+        "gpt-5.3-codex-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 Fast"
+        },
+        "gpt-5.3-codex-high": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 High"
+        },
+        "gpt-5.3-codex-high-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 High Fast"
+        },
+        "gpt-5.3-codex-low": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 Low"
+        },
+        "gpt-5.3-codex-low-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 Low Fast"
+        },
+        "gpt-5.3-codex-xhigh": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 Extra High"
+        },
+        "gpt-5.3-codex-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.175,
+            "cache_write": 1.75,
+            "input": 1.75,
+            "output": 14
+          },
+          "name": "Codex 5.3 Extra High Fast"
+        },
+        "gpt-5.4-high": {
+          "cost": {
+            "cache_read": 0.25,
+            "cache_write": 2.5,
+            "context_over_200k": {
+              "cache_read": 0.5,
+              "cache_write": 5,
+              "input": 5,
+              "output": 22.5
+            },
+            "input": 2.5,
+            "output": 15
+          },
+          "name": "GPT-5.4 1M High"
+        },
+        "gpt-5.4-high-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.4 High Fast"
+        },
+        "gpt-5.4-low": {
+          "cost": {
+            "cache_read": 0.25,
+            "cache_write": 2.5,
+            "context_over_200k": {
+              "cache_read": 0.5,
+              "cache_write": 5,
+              "input": 5,
+              "output": 22.5
+            },
+            "input": 2.5,
+            "output": 15
+          },
+          "name": "GPT-5.4 1M Low"
+        },
+        "gpt-5.4-medium": {
+          "cost": {
+            "cache_read": 0.25,
+            "cache_write": 2.5,
+            "context_over_200k": {
+              "cache_read": 0.5,
+              "cache_write": 5,
+              "input": 5,
+              "output": 22.5
+            },
+            "input": 2.5,
+            "output": 15
+          },
+          "name": "GPT-5.4 1M"
+        },
+        "gpt-5.4-medium-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.4 Fast"
+        },
+        "gpt-5.4-mini-high": {
+          "cost": {
+            "cache_read": 0.075,
+            "cache_write": 0.75,
+            "input": 0.75,
+            "output": 4.5
+          },
+          "name": "GPT-5.4 Mini High"
+        },
+        "gpt-5.4-mini-low": {
+          "cost": {
+            "cache_read": 0.075,
+            "cache_write": 0.75,
+            "input": 0.75,
+            "output": 4.5
+          },
+          "name": "GPT-5.4 Mini Low"
+        },
+        "gpt-5.4-mini-medium": {
+          "cost": {
+            "cache_read": 0.075,
+            "cache_write": 0.75,
+            "input": 0.75,
+            "output": 4.5
+          },
+          "name": "GPT-5.4 Mini"
+        },
+        "gpt-5.4-mini-none": {
+          "cost": {
+            "cache_read": 0.075,
+            "cache_write": 0.75,
+            "input": 0.75,
+            "output": 4.5
+          },
+          "name": "GPT-5.4 Mini None"
+        },
+        "gpt-5.4-mini-xhigh": {
+          "cost": {
+            "cache_read": 0.075,
+            "cache_write": 0.75,
+            "input": 0.75,
+            "output": 4.5
+          },
+          "name": "GPT-5.4 Mini Extra High"
+        },
+        "gpt-5.4-nano-high": {
+          "cost": {
+            "cache_read": 0.02,
+            "cache_write": 0.2,
+            "input": 0.2,
+            "output": 1.25
+          },
+          "name": "GPT-5.4 Nano High"
+        },
+        "gpt-5.4-nano-low": {
+          "cost": {
+            "cache_read": 0.02,
+            "cache_write": 0.2,
+            "input": 0.2,
+            "output": 1.25
+          },
+          "name": "GPT-5.4 Nano Low"
+        },
+        "gpt-5.4-nano-medium": {
+          "cost": {
+            "cache_read": 0.02,
+            "cache_write": 0.2,
+            "input": 0.2,
+            "output": 1.25
+          },
+          "name": "GPT-5.4 Nano"
+        },
+        "gpt-5.4-nano-none": {
+          "cost": {
+            "cache_read": 0.02,
+            "cache_write": 0.2,
+            "input": 0.2,
+            "output": 1.25
+          },
+          "name": "GPT-5.4 Nano None"
+        },
+        "gpt-5.4-nano-xhigh": {
+          "cost": {
+            "cache_read": 0.02,
+            "cache_write": 0.2,
+            "input": 0.2,
+            "output": 1.25
+          },
+          "name": "GPT-5.4 Nano Extra High"
+        },
+        "gpt-5.4-xhigh": {
+          "cost": {
+            "cache_read": 0.25,
+            "cache_write": 2.5,
+            "context_over_200k": {
+              "cache_read": 0.5,
+              "cache_write": 5,
+              "input": 5,
+              "output": 22.5
+            },
+            "input": 2.5,
+            "output": 15
+          },
+          "name": "GPT-5.4 1M Extra High"
+        },
+        "gpt-5.4-xhigh-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.4 Extra High Fast"
+        },
+        "gpt-5.5-extra-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 1M Extra High"
+        },
+        "gpt-5.5-extra-high-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 Extra High Fast"
+        },
+        "gpt-5.5-high": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 1M High"
+        },
+        "gpt-5.5-high-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 High Fast"
+        },
+        "gpt-5.5-low": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 1M Low"
+        },
+        "gpt-5.5-low-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 Low Fast"
+        },
+        "gpt-5.5-medium": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 1M"
+        },
+        "gpt-5.5-medium-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 Fast"
+        },
+        "gpt-5.5-none": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 1M None"
+        },
+        "gpt-5.5-none-fast": {
+          "cost": {
+            "cache_read": 0.5,
+            "cache_write": 5,
+            "context_over_200k": {
+              "cache_read": 1,
+              "cache_write": 10,
+              "input": 10,
+              "output": 45
+            },
+            "input": 5,
+            "output": 30
+          },
+          "name": "GPT-5.5 None Fast"
+        },
+        "grok-4.3": {
+          "name": "Grok 4.3 1M"
+        },
+        "grok-build-0.1": {
+          "name": "Grok Build 0.1 1M"
+        },
+        "kimi-k2.5": {
+          "cost": {
+            "cache_read": 0.1,
+            "cache_write": 0.6,
+            "input": 0.6,
+            "output": 3
+          },
+          "name": "Kimi K2.5"
+        }
+      },
+      "name": "Cursor",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:32124/v1"
+      }
+    }
+  }
+}

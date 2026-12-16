@@ -1,0 +1,15 @@
+# stash@{1}: WIP on main: 1d7991e fix: keyboard kanata
+# stash commit: 8b575b714cf3aa1926664452ad36b2172a94e9b2
+# apply with: git apply extras/stashes/stash-1.patch
+diff --git a/.config/zsh/20-tmux.zsh b/.config/zsh/20-tmux.zsh
+index 5ec463d..3444309 100644
+--- a/.config/zsh/20-tmux.zsh
++++ b/.config/zsh/20-tmux.zsh
+@@ -11,6 +11,7 @@ _zsh_is_tooling_terminal() {
+ 
+ _zsh_is_user_terminal() {
+   [[ -n "${SSH_TTY:-}" ]] && return 0
++  [[ -n "${KITTY_WINDOW_ID:-}" || "${TERM:-}" == xterm-kitty ]] && return 0
+   case "${TERM_PROGRAM:-}" in
+     Apple_Terminal|Ghostty|Hyper|WarpTerminal|WezTerm|iTerm.app|kitty|rio) return 0 ;;
+   esac
