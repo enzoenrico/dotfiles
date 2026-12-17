@@ -25,16 +25,34 @@ plugins=(
 
 ZSH_THEME="robbyrussell"
 
-source $ZSH/oh-my-zsh.sh
+if [[ -f "$ZSH/oh-my-zsh.sh" ]]; then
+  source "$ZSH/oh-my-zsh.sh"
+fi
 
 # Prefer Homebrew Python over the system Python shipped by macOS.
-export PATH="/opt/homebrew/opt/python@3.14/libexec/bin:/opt/homebrew/bin:$PATH"
+# Brewfile tracks 3.13 and 3.11; keep 3.14 first when a newer formula is linked.
+for _py_prefix in /opt/homebrew /usr/local; do
+  for _py in python@3.14 python@3.13 python@3.11; do
+    if [[ -d "$_py_prefix/opt/$_py/libexec/bin" ]]; then
+      export PATH="$_py_prefix/opt/$_py/libexec/bin:$_py_prefix/bin:$PATH"
+      break 2
+    fi
+  done
+done
+unset _py_prefix _py
 
-if [[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
-  source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-elif [[ -f "$ZSH/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
-  source "$ZSH/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-fi
+_zsh_syntax=""
+for _zsh_syntax in \
+  /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
+  "$ZSH/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+do
+  if [[ -f "$_zsh_syntax" ]]; then
+    source "$_zsh_syntax"
+    break
+  fi
+done
+unset _zsh_syntax
 
 alias sail="./vendor/bin/sail"
 alias ff='nvim $(fzf --preview="bat --color=always {}")'
@@ -97,7 +115,7 @@ fi
 [[ -f ~/.secrets.zsh ]] && source ~/.secrets.zsh
 
 # pnpm
-export PNPM_HOME="/Users/mitel/Library/pnpm"
+export PNPM_HOME="${PNPM_HOME:-$HOME/Library/pnpm}"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
@@ -106,8 +124,18 @@ esac
 
 # gitstatus needs a real TTY; skip p10k during Cursor/IDE zsh-env capture
 if _zsh_terminal_ready; then
-  source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
-  [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+  _p10k_theme=""
+  for _p10k_theme in \
+    /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme \
+    /usr/local/share/powerlevel10k/powerlevel10k.zsh-theme
+  do
+    if [[ -r "$_p10k_theme" ]]; then
+      source "$_p10k_theme"
+      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+      break
+    fi
+  done
+  unset _p10k_theme
 fi
 
 [[ -f "$_zsh_config/10-anifetch.zsh" ]] && source "$_zsh_config/10-anifetch.zsh"
@@ -125,4 +153,6 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 export EDITOR=nvim
 
 #zoxide setup
-eval "$(zoxide init zsh)"
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi

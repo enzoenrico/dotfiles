@@ -3,7 +3,13 @@
 # Used by the system LaunchDaemon (runs as root; cannot use ~ in the plist).
 set -euo pipefail
 
-kanata_bin="/opt/homebrew/opt/kanata/bin/kanata"
+kanata_bin=""
+for prefix in /opt/homebrew /usr/local; do
+  if [[ -x "$prefix/opt/kanata/bin/kanata" ]]; then
+    kanata_bin="$prefix/opt/kanata/bin/kanata"
+    break
+  fi
+done
 if [[ ! -x "$kanata_bin" ]]; then
   kanata_bin="$(command -v kanata || true)"
 fi
