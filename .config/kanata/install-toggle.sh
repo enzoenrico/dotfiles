@@ -25,11 +25,25 @@ sudo visudo -cf "${TMP_SUDOERS}"
 sudo install -m 440 "${TMP_SUDOERS}" "${SUDOERS_FILE}"
 
 chmod +x "${KANATA_DIR}/kanata-toggle.sh"
-chmod +x "${KANATA_DIR}/raycast/"*.sh
+shopt -s nullglob
+raycast_scripts=("${KANATA_DIR}/raycast/"*.sh)
+if [[ ${#raycast_scripts[@]} -gt 0 ]]; then
+  chmod +x "${raycast_scripts[@]}"
+else
+  echo "No Raycast scripts in ${KANATA_DIR}/raycast/ (that directory is not in this public repo)."
+fi
+shopt -u nullglob
 
-if [[ ! -x /opt/homebrew/bin/kanata-mitel-launch ]]; then
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  BREW_PREFIX="$(/opt/homebrew/bin/brew --prefix)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  BREW_PREFIX="$(/usr/local/bin/brew --prefix)"
+else
+  BREW_PREFIX="/opt/homebrew"
+fi
+if [[ ! -x "${BREW_PREFIX}/bin/kanata-mitel-launch" ]]; then
   echo ""
-  echo "Warning: /opt/homebrew/bin/kanata-mitel-launch is missing."
+  echo "Warning: ${BREW_PREFIX}/bin/kanata-mitel-launch is missing."
   echo "Toggle-on may fail until you run: ${KANATA_DIR}/install-service.sh"
 fi
 

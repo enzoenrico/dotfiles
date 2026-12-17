@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Restore the extra configs saved under extras/ (and the root home dotfiles)
-# that install.sh does not handle. Safe to re-run: any file it would overwrite
-# is first moved to ~/.dotfiles-restore-backup-<timestamp>/.
+# that the rsync in install.sh does not copy. ./install.sh calls this itself.
+# Safe to re-run: any file it would overwrite is first moved to
+# ~/.dotfiles-restore-backup-<timestamp>/.
 #
 # Usage:
 #   ./restore-extras.sh            restore everything
@@ -13,13 +14,35 @@ DRY=0
 [[ "${1:-}" == "--dry-run" ]] && DRY=1
 BACKUP="$HOME/.dotfiles-restore-backup-$(date +%Y%m%d-%H%M%S)"
 
+# True when src and dst already match, including broken symlinks.
+# diff -rq follows links and reports "No such file" for the skill symlinks
+# that point at ~/.agents, which made every re-run look like a change.
+already_same() {
+  local src="$1" dst="$2" delta
+  if [[ -L "$src" || -L "$dst" ]]; then
+    [[ -L "$src" && -L "$dst" && "$(readlink "$src")" == "$(readlink "$dst")" ]]
+    return
+  fi
+  if [[ -d "$src" ]]; then
+    [[ -d "$dst" ]] || return 1
+    delta="$(rsync -ani --delete "${src}/" "${dst}/")" || return 1
+    [[ -z "$delta" ]]
+    return
+  fi
+  cmp -s "$src" "$dst"
+}
+
 put() { # put <repo-relative source> <absolute destination>
   local src="$DOTFILES/$1" dst="$2"
   [[ -e "$src" || -L "$src" ]] || { echo "skip (missing in repo): $1"; return 0; }
   if [[ $DRY == 1 ]]; then echo "would copy $1 -> $dst"; return 0; fi
-  if [[ -e "$dst" || -L "$dst" ]] && ! diff -rq "$src" "$dst" >/dev/null 2>&1; then
-    mkdir -p "$BACKUP/$(dirname "${dst#$HOME/}")"
-    mv "$dst" "$BACKUP/${dst#$HOME/}"
+  if [[ -e "$dst" || -L "$dst" ]] && ! already_same "$src" "$dst"; then
+    mkdir -p "$BACKUP/$(dirname "${dst#"$HOME"/}")"
+    mv "$dst" "$BACKUP/${dst#"$HOME"/}"
+  fi
+  if already_same "$src" "$dst"; then
+    echo "unchanged $1"
+    return 0
   fi
   mkdir -p "$(dirname "$dst")"
   rm -rf "$dst"
@@ -70,14 +93,19 @@ if [[ $DRY == 0 && -d "$BACKUP" ]]; then
   echo "Previous versions of overwritten files were moved to $BACKUP"
 fi
 
+# install.sh prints the full manual checklist itself.
+if [[ "${DOTFILES_INSTALL_CHILD:-0}" == 1 ]]; then
+  exit 0
+fi
+
 cat <<'EOF'
 
-Not restored automatically:
-- Kanata LaunchDaemon: the installed one on batcave is saved as
-  .config/kanata/com.mitel.kanata.installed.plist (reference copy).
-  The repo's install flow (~/.config/kanata/install-service.sh) installs
-  .config/kanata/com.mitel.kanata.plist plus the kanata-mitel-launch wrapper.
+Not restored by this script alone. ./install.sh installs tools and attempts services:
 - Homebrew packages: brew bundle install --file=Brewfile
+- Kanata LaunchDaemon: the reference copy is
+  .config/kanata/com.mitel.kanata.installed.plist (what batcave had installed).
+  install-service.sh installs .config/kanata/com.mitel.kanata.plist plus the
+  kanata-mitel-launch wrapper, and rewrites the Homebrew prefix for this Mac.
 - Secrets (SSH keys, ~/.env, ~/.cloudflared, auth files, ~/.cursor/mcp.json):
   copy them back from your private archive.
 EOF

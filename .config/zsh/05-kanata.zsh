@@ -7,7 +7,13 @@ _zsh_kanata_autostart() {
 
   pgrep -x kanata >/dev/null 2>&1 && return 0
 
-  local kanata_bin="/opt/homebrew/opt/kanata/bin/kanata"
+  local kanata_bin="" prefix
+  for prefix in /opt/homebrew /usr/local; do
+    if [[ -x "$prefix/opt/kanata/bin/kanata" ]]; then
+      kanata_bin="$prefix/opt/kanata/bin/kanata"
+      break
+    fi
+  done
   local kanata_cfg="$HOME/.config/kanata/kanata.kbd"
   local kanata_log="${XDG_STATE_HOME:-$HOME/.local/state}/kanata/kanata.log"
 

@@ -141,8 +141,12 @@ brew "zoxide"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# Shell config is tracked under .config/fish
+brew "fish"
 # A window border system for macOS
 brew "felixkratz/formulae/borders"
+# AeroSpace emits sketchybar triggers. No bar config is tracked here, so it is not started.
+brew "felixkratz/formulae/sketchybar"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
 # Audio utility
@@ -151,6 +155,8 @@ cask "background-music"
 cask "docker-desktop"
 # Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Kitty and Ghostty configs request GeistMono Nerd Font Mono
+cask "font-geist-mono-nerd-font"
 # Monospaced San Francisco typeface for code and terminals
 cask "font-sf-mono"
 # San Francisco system typeface for Apple platforms
@@ -176,6 +182,12 @@ cask "thaw@beta"
 cask "tuist"
 # Open-source code editor
 cask "visual-studio-code"
+# Editor whose settings live in extras/Library and extras/cursor
+cask "cursor"
+# AeroSpace keybindings open raycast:// extensions
+cask "raycast"
+# WezTerm config is tracked under .config/wezterm
+cask "wezterm"
 # Rust-based terminal
 cask "warp"
 # Scan, monitor, and troubleshoot wireless networks

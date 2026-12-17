@@ -7,16 +7,34 @@ KANATA_DIR="${HOME}/.config/kanata"
 PLIST_SRC="${KANATA_DIR}/com.mitel.kanata.plist"
 PLIST_DST="/Library/LaunchDaemons/com.mitel.kanata.plist"
 LAUNCH_SCRIPT_SRC="${KANATA_DIR}/kanata-launch.sh"
-KANATA_BIN="/opt/homebrew/opt/kanata/bin/kanata"
-BREW_PREFIX="$(brew --prefix 2>/dev/null || echo /opt/homebrew)"
+
+if [[ -x /opt/homebrew/bin/brew ]]; then
+  BREW_PREFIX="$(/opt/homebrew/bin/brew --prefix)"
+elif [[ -x /usr/local/bin/brew ]]; then
+  BREW_PREFIX="$(/usr/local/bin/brew --prefix)"
+elif command -v brew >/dev/null 2>&1; then
+  BREW_PREFIX="$(brew --prefix)"
+else
+  echo "Homebrew is not installed; cannot locate kanata." >&2
+  exit 1
+fi
+
 LAUNCH_SCRIPT_DST="${BREW_PREFIX}/bin/kanata-mitel-launch"
+KANATA_BIN="${BREW_PREFIX}/opt/kanata/bin/kanata"
+if [[ ! -x "$KANATA_BIN" ]]; then
+  KANATA_BIN="$(command -v kanata || true)"
+fi
 
 if [[ ! -f "$PLIST_SRC" ]]; then
-  echo "Missing $PLIST_SRC"
+  echo "Missing $PLIST_SRC" >&2
   exit 1
 fi
 if [[ ! -x "$LAUNCH_SCRIPT_SRC" ]]; then
-  echo "Missing or not executable: $LAUNCH_SCRIPT_SRC"
+  echo "Missing or not executable: $LAUNCH_SCRIPT_SRC" >&2
+  exit 1
+fi
+if [[ -z "$KANATA_BIN" || ! -x "$KANATA_BIN" ]]; then
+  echo "kanata binary not found. Install it with: brew install kanata" >&2
   exit 1
 fi
 
@@ -31,7 +49,12 @@ echo "  (reads ~/.config/kanata/kanata.kbd for the console user)"
 sudo install -m 755 "$LAUNCH_SCRIPT_SRC" "$LAUNCH_SCRIPT_DST"
 
 echo "Installing root LaunchDaemon..."
-sudo cp "$PLIST_SRC" "$PLIST_DST"
+sudo mkdir -p "${BREW_PREFIX}/var/log"
+tmp_plist="$(mktemp)"
+# The repo plist uses the Apple Silicon prefix. Rewrite it for this Mac.
+sed "s|/opt/homebrew|${BREW_PREFIX}|g" "$PLIST_SRC" >"$tmp_plist"
+sudo cp "$tmp_plist" "$PLIST_DST"
+rm -f "$tmp_plist"
 sudo chown root:wheel "$PLIST_DST"
 sudo chmod 644 "$PLIST_DST"
 
@@ -47,10 +70,10 @@ sudo launchctl kickstart -k system/com.mitel.kanata
 sleep 2
 if pgrep -x kanata >/dev/null; then
   echo "Kanata is running (pid $(pgrep -x kanata))."
-  echo "Check logs: tail -f /opt/homebrew/var/log/kanata.log"
+  echo "Check logs: tail -f ${BREW_PREFIX}/var/log/kanata.log"
 else
   echo "Kanata failed to start. Log:"
-  tail -20 /opt/homebrew/var/log/kanata.log 2>/dev/null || true
+  tail -20 "${BREW_PREFIX}/var/log/kanata.log" 2>/dev/null || true
   exit 1
 fi
 
